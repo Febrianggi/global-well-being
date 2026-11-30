@@ -20,13 +20,13 @@ Analisis multivariat dengan R yang mereduksi dimensi dan mengelompokkan 145 nega
 
 ## Cara membaca slide online dan laporan
 
-Buka https://febrianggi.github.io/global-well-being/ (berasal dari [`index.html`](index.html)) untuk menelusuri seluruh **25 slide** (`slides/01.webp` sampai `slides/25.webp`) langsung di browser:
+Buka https://febrianggi.github.io/global-well-being/ (berasal dari [`index.html`](index.html)) untuk menelusuri seluruh **24 slide** (`slides/01.webp` sampai `slides/24.webp`) langsung di browser:
 
 - Gunakan panah di layar (`‹` / `›`) atau tombol panah di keyboard untuk berpindah slide.
 - Klik **All slides** untuk membuka tampilan kisi thumbnail dan melompat langsung ke grafik tertentu (uji KMO/Bartlett, scree plot, biplot, pemilihan Elbow/Silhouette, atau profil klaster).
 - Klik **Full screen** untuk mode layar penuh, atau gunakan tautan di header untuk mengunduh [`Slide.pdf`](Slide.pdf) dan [`Paper.pdf`](Paper.pdf).
 
-**Catatan bahasa:** Slide presentasi, paper, serta komentar dan keluaran konsol di skrip R ditulis dalam bahasa Indonesia, sedangkan nama variabel dan istilah statistik (`well-being`, `clustering`, `eigenvalue`) tetap memakai istilah Inggris.
+**Catatan bahasa:** Slide presentasi, paper, serta keluaran konsol dan grafik di skrip R ditulis dalam bahasa Indonesia (komentar kode internal ditulis dalam bahasa Inggris), sedangkan nama variabel dan istilah statistik (`well-being`, `clustering`, `eigenvalue`) tetap memakai istilah Inggris.
 
 ## Variabel dan alur analisis
 
@@ -44,7 +44,7 @@ Analisis diawali enam variabel World Happiness Report (`Log GDP per capita`, `So
 
 ### 1. Membuka slide web di lokal
 
-Jalankan server HTTP lokal dari folder utama repositori agar 25 gambar slide WebP dimuat dengan lancar:
+Jalankan server HTTP lokal dari folder utama repositori agar 24 gambar slide WebP dimuat dengan lancar:
 
 ```bash
 python -m http.server 8000
@@ -79,7 +79,7 @@ Buka [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) di RStudio lalu jalankan. Dialog `
 | Lokasi | Isi |
 |---|---|
 | [`index.html`](index.html) | Penampil slide di browser |
-| `slides/` | 25 gambar slide presentasi (WebP) |
+| `slides/` | 24 gambar slide presentasi (WebP) |
 | [`Slide.pdf`](Slide.pdf) | Berkas presentasi lengkap (PDF, bahasa Indonesia) |
 | [`Paper.pdf`](Paper.pdf) | Laporan tertulis (PDF, bahasa Indonesia) |
 | [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) | Skrip R analisis lengkap |

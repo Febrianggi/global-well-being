@@ -20,13 +20,13 @@ A multivariate analysis in R that reduces and clusters 145 countries on well-bei
 
 ## How to read the online slides and paper
 
-Open https://febrianggi.github.io/global-well-being/ (served from [`index.html`](index.html)) to step through all **25 slides** (`slides/01.webp` to `slides/25.webp`) directly in the browser:
+Open https://febrianggi.github.io/global-well-being/ (served from [`index.html`](index.html)) to step through all **24 slides** (`slides/01.webp` to `slides/24.webp`) directly in the browser:
 
 - Use the on-screen arrows (`‹` / `›`) or keyboard arrow keys to move slide by slide.
 - Click **All slides** to open the thumbnail grid and jump directly to a specific chart (KMO/Bartlett checks, scree plot, biplot, Elbow/Silhouette selection, or cluster map/profiles).
 - Click **Full screen** for presentation view, or use the header links to download [`Slide.pdf`](Slide.pdf) and [`Paper.pdf`](Paper.pdf).
 
-**Language note:** The slide deck, full paper, and R script comments/console output are written in Indonesian, while variable names and statistical terms (`well-being`, `clustering`, `eigenvalue`) stay in English.
+**Language note:** The slide deck, full paper, and R script console/plot output are written in Indonesian (internal code comments are in English), while variable names and statistical terms (`well-being`, `clustering`, `eigenvalue`) stay in English.
 
 ## Variables and workflow
 
@@ -44,7 +44,7 @@ The analysis starts with six variables from the World Happiness Report (`Log GDP
 
 ### 1. View the web slides locally
 
-Serve the repository root over HTTP so the browser loads the 25 WebP slides cleanly:
+Serve the repository root over HTTP so the browser loads the 24 WebP slides cleanly:
 
 ```bash
 python -m http.server 8000
@@ -79,7 +79,7 @@ Open [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) in RStudio and run it. A `file.cho
 | Path | Contents |
 |---|---|
 | [`index.html`](index.html) | Browser slide viewer |
-| `slides/` | 25 WebP presentation slides |
+| `slides/` | 24 WebP presentation slides |
 | [`Slide.pdf`](Slide.pdf) | Full presentation deck (PDF, Indonesian) |
 | [`Paper.pdf`](Paper.pdf) | Written report (PDF, Indonesian) |
 | [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) | End-to-end R script |

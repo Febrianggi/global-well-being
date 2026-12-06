@@ -83,6 +83,7 @@ Open [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) in RStudio and run it. A `file.cho
 | [`Slide.pdf`](Slide.pdf) | Full presentation deck (PDF, Indonesian) |
 | [`Paper.pdf`](Paper.pdf) | Written report (PDF, Indonesian) |
 | [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) | End-to-end R script |
+| [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history |
 
 ## Data source
 

@@ -83,6 +83,7 @@ Buka [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) di RStudio lalu jalankan. Dialog `
 | [`Slide.pdf`](Slide.pdf) | Berkas presentasi lengkap (PDF, bahasa Indonesia) |
 | [`Paper.pdf`](Paper.pdf) | Laporan tertulis (PDF, bahasa Indonesia) |
 | [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) | Skrip R analisis lengkap |
+| [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
 
 ## Sumber data
 

@@ -6,124 +6,210 @@ Commit-by-commit change history and modified files in this repository (newest fi
 
 Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
-## `ab68251` · 2026-11-30 — Remove dead CSS and R code, translate R comments to English, fix README slide count
+## Contents
 
-- **Summary:** Cleaned up unused CSS in `index.html`, removed unused R code and translated comments in `PCA & CLUSTER.R`, and fixed the slide count in `README.md` and `README.id.md`.
-- **Changed files (4):**
-  - `M` `PCA & CLUSTER.R`
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `index.html`
+- [2026-12-07 — Overhaul changelogs with Table of Contents and annotated file lists](#2026-12-07-overhaul-changelogs-with-table-of-contents-and-annotated-file-lists)
+- [`09cc0a0` · 2026-12-06 — Add bilingual changelogs and link from READMEs](#09cc0a0-2026-12-06-add-bilingual-changelogs-and-link-from-readmes)
+- [`ab68251` · 2026-11-30 — Remove dead CSS and R code, translate R comments, fix slide count](#ab68251-2026-11-30-remove-dead-css-and-r-code-translate-r-comments-fix-slide-count)
+- [`da92fb7` · 2026-11-26 — Prioritize key findings and add web slides and run guide to README](#da92fb7-2026-11-26-prioritize-key-findings-and-add-web-slides-and-run-guide-to-readme)
+- [`7a45615` · 2026-11-15 — Add presentation slides as an interactive web page](#7a45615-2026-11-15-add-presentation-slides-as-an-interactive-web-page)
+- [`2419b5f` · 2026-11-06 — Update script reference and formatting in README.id.md](#2419b5f-2026-11-06-update-script-reference-and-formatting-in-readmeidmd)
+- [`ce35cd2` · 2026-11-06 — Update script reference in README.md](#ce35cd2-2026-11-06-update-script-reference-in-readmemd)
+- [`e4da87d` · 2026-11-06 — Upload updated bilingual README.md and README.id.md](#e4da87d-2026-11-06-upload-updated-bilingual-readmemd-and-readmeidmd)
+- [`b3ff32c` · 2026-11-06 — Remove temporary README_EN.md](#b3ff32c-2026-11-06-remove-temporary-readme_enmd)
+- [`d69865d` · 2026-11-06 — Remove initial README.md prior to bilingual split](#d69865d-2026-11-06-remove-initial-readmemd-prior-to-bilingual-split)
+- [`d357c48` · 2026-11-06 — Upload English README_EN.md draft](#d357c48-2026-11-06-upload-english-readme_enmd-draft)
+- [`5cc6012` · 2026-11-06 — Initial upload of PCA and K-Means R script, paper, slides, and README](#5cc6012-2026-11-06-initial-upload-of-pca-and-k-means-r-script-paper-slides-and-readme)
 
-## `da92fb7` · 2026-11-26 — Prioritize key findings and add web slides and local run guide to README
+## 2026-12-07: Overhaul changelogs with Table of Contents and annotated file lists
 
-- **Summary:** Updated `README.md` and `README.id.md` to highlight key PCA and K-Means findings first and document the web slides and local server usage.
-- **Changed files (2):**
-  - `M` `README.id.md`
-  - `M` `README.md`
+Restructured both bilingual changelogs to back-fill commit `09cc0a0`, add a clickable Table of Contents, expand commit entries with narrative overviews and structured change bullets, and annotate every changed file.
 
-## `7a45615` · 2026-11-15 — Add presentation slides as an interactive web page
+### What changed
 
-- **Summary:** Added `index.html` along with 24 WebP slides (`slides/01.webp`–`24.webp`) and thumbnails (`slides/thumbs/`), and linked the web deck in both READMEs.
+- **Commit backfill (`CHANGELOG.md`, `CHANGELOG.id.md`):** Added the `09cc0a0` entry from `2026-12-06` above all existing commits in newest-first order.
+- **Structured navigation and annotations (`CHANGELOG.md`, `CHANGELOG.id.md`):** Added a `## Contents` / `## Daftar Isi` section with GitHub-safe single-hyphen anchors, narrative overviews, `### What changed` / `### Ringkasan perubahan` bullets for substantive commits, and per-file `A`/`M`/`D`/`R` explanations.
+
+### Changed files (2)
+
+- `M` `CHANGELOG.id.md` — Rebuilt Indonesian changelog with Table of Contents, backfilled commit `09cc0a0`, narrative overviews, and annotated file lists
+- `M` `CHANGELOG.md` — Rebuilt English changelog with Table of Contents, backfilled commit `09cc0a0`, narrative overviews, and annotated file lists
+
+## `09cc0a0` (2026-12-06): Add bilingual changelogs and link from READMEs
+
+Added initial commit-by-commit changelogs in English and Indonesian and linked them in the repository structure tables of both README files.
+
+### What changed
+
+- **Initial changelogs (`CHANGELOG.md`, `CHANGELOG.id.md`):** Created paired English and Indonesian changelogs documenting commits `5cc6012` through `ab68251`.
+- **README structure tables (`README.md`, `README.id.md`):** Added a row linking to `CHANGELOG.md` and `CHANGELOG.id.md` in both repository structure tables.
+
+### Changed files (4)
+
+- `A` `CHANGELOG.id.md` — Added initial Indonesian commit-by-commit changelog
+- `A` `CHANGELOG.md` — Added initial English commit-by-commit changelog
+- `M` `README.id.md` — Added changelog row to Indonesian repository structure table
+- `M` `README.md` — Added changelog row to English repository structure table
+
+## `ab68251` (2026-11-30): Remove dead CSS and R code, translate R comments, fix slide count
+
+Cleaned up unused CSS variables and selectors in the web slide viewer, removed dead code and translated internal comments to English in `PCA & CLUSTER.R`, and corrected the slide count in both READMEs from 25 to 24.
+
+### What changed
+
+- **Web viewer CSS cleanup (`index.html`):** Removed unused `--acc`, `--green`, `.grid[hidden]`, and `.sr` CSS declarations.
+- **R script cleanup (`PCA & CLUSTER.R`):** Translated section headers and inline comments into English while preserving Indonesian console/plot output and removing dead code blocks.
+- **README corrections (`README.md`, `README.id.md`):** Corrected the slide count from 25 to 24 (`slides/01.webp`–`24.webp`) and noted that internal R code comments are in English.
+
+### Changed files (4)
+
+- `M` `PCA & CLUSTER.R` — Cleaned unused R code and translated internal section/line comments to English
+- `M` `README.id.md` — Fixed slide count (25 to 24) and updated language note for R comments
+- `M` `README.md` — Fixed slide count (25 to 24) and updated language note for R comments
+- `M` `index.html` — Removed unused CSS variables (`--acc`, `--green`) and dead `.grid[hidden]` / `.sr` rules
+
+## `da92fb7` (2026-11-26): Prioritize key findings and add web slides and run guide to README
+
+Reorganized both bilingual READMEs to surface key PCA and K-Means findings near the top and added clearer instructions for viewing the browser slide deck and running a local HTTP server.
+
+### What changed
+
+- **Findings-first structure (`README.md`, `README.id.md`):** Moved variable screening (`Generosity` KMO 0.36 removal, Bartlett test), 88.172% variance across 3 PCs, and the 67/78 `k = 2` cluster summary into a top `## Key findings` section.
+- **Web slides and local server guide (`README.md`, `README.id.md`):** Added navigation notes for `index.html` (keyboard arrows, thumbnail grid, full-screen button), `python -m http.server 8000` instructions, and a repository structure table.
+
+### Changed files (2)
+
+- `M` `README.id.md` — Prioritized key findings and added web-slide navigation and local server guide in Indonesian
+- `M` `README.md` — Prioritized key findings and added web-slide navigation and local server guide in English
+
+## `7a45615` (2026-11-15): Add presentation slides as an interactive web page
+
+Built an interactive browser slide viewer (`index.html`) backed by 24 full-resolution WebP slides and 24 thumbnail images, and linked the online deck at the top of both READMEs.
+
+### What changed
+
+- **Browser slide viewer (`index.html`):** Added a responsive dark-themed slide deck viewer with keyboard/button navigation, progress bar, thumbnail overview grid, full-screen mode, and PDF download links.
+- **WebP slide assets (`slides/01.webp`–`24.webp`, `slides/thumbs/01.webp`–`24.webp`):** Exported all 24 presentation slides and matching thumbnails for fast browser loading.
+- **README links (`README.md`, `README.id.md`):** Added the GitHub Pages live slide URL (`https://febrianggi.github.io/global-well-being/`) near the top of both READMEs.
+
 <details>
 <summary>Changed files (51)</summary>
 
-- `M` `README.id.md`
-- `M` `README.md`
-- `A` `index.html`
-- `A` `slides/01.webp`
-- `A` `slides/02.webp`
-- `A` `slides/03.webp`
-- `A` `slides/04.webp`
-- `A` `slides/05.webp`
-- `A` `slides/06.webp`
-- `A` `slides/07.webp`
-- `A` `slides/08.webp`
-- `A` `slides/09.webp`
-- `A` `slides/10.webp`
-- `A` `slides/11.webp`
-- `A` `slides/12.webp`
-- `A` `slides/13.webp`
-- `A` `slides/14.webp`
-- `A` `slides/15.webp`
-- `A` `slides/16.webp`
-- `A` `slides/17.webp`
-- `A` `slides/18.webp`
-- `A` `slides/19.webp`
-- `A` `slides/20.webp`
-- `A` `slides/21.webp`
-- `A` `slides/22.webp`
-- `A` `slides/23.webp`
-- `A` `slides/24.webp`
-- `A` `slides/thumbs/01.webp`
-- `A` `slides/thumbs/02.webp`
-- `A` `slides/thumbs/03.webp`
-- `A` `slides/thumbs/04.webp`
-- `A` `slides/thumbs/05.webp`
-- `A` `slides/thumbs/06.webp`
-- `A` `slides/thumbs/07.webp`
-- `A` `slides/thumbs/08.webp`
-- `A` `slides/thumbs/09.webp`
-- `A` `slides/thumbs/10.webp`
-- `A` `slides/thumbs/11.webp`
-- `A` `slides/thumbs/12.webp`
-- `A` `slides/thumbs/13.webp`
-- `A` `slides/thumbs/14.webp`
-- `A` `slides/thumbs/15.webp`
-- `A` `slides/thumbs/16.webp`
-- `A` `slides/thumbs/17.webp`
-- `A` `slides/thumbs/18.webp`
-- `A` `slides/thumbs/19.webp`
-- `A` `slides/thumbs/20.webp`
-- `A` `slides/thumbs/21.webp`
-- `A` `slides/thumbs/22.webp`
-- `A` `slides/thumbs/23.webp`
-- `A` `slides/thumbs/24.webp`
+- `M` `README.id.md` — Added online slides URL to Indonesian README
+- `M` `README.md` — Added online slides URL to English README
+- `A` `index.html` — Added interactive dark-themed browser slide viewer
+- `A` `slides/01.webp` — Added WebP export for slide 01
+- `A` `slides/02.webp` — Added WebP export for slide 02
+- `A` `slides/03.webp` — Added WebP export for slide 03
+- `A` `slides/04.webp` — Added WebP export for slide 04
+- `A` `slides/05.webp` — Added WebP export for slide 05
+- `A` `slides/06.webp` — Added WebP export for slide 06
+- `A` `slides/07.webp` — Added WebP export for slide 07
+- `A` `slides/08.webp` — Added WebP export for slide 08
+- `A` `slides/09.webp` — Added WebP export for slide 09
+- `A` `slides/10.webp` — Added WebP export for slide 10
+- `A` `slides/11.webp` — Added WebP export for slide 11
+- `A` `slides/12.webp` — Added WebP export for slide 12
+- `A` `slides/13.webp` — Added WebP export for slide 13
+- `A` `slides/14.webp` — Added WebP export for slide 14
+- `A` `slides/15.webp` — Added WebP export for slide 15
+- `A` `slides/16.webp` — Added WebP export for slide 16
+- `A` `slides/17.webp` — Added WebP export for slide 17
+- `A` `slides/18.webp` — Added WebP export for slide 18
+- `A` `slides/19.webp` — Added WebP export for slide 19
+- `A` `slides/20.webp` — Added WebP export for slide 20
+- `A` `slides/21.webp` — Added WebP export for slide 21
+- `A` `slides/22.webp` — Added WebP export for slide 22
+- `A` `slides/23.webp` — Added WebP export for slide 23
+- `A` `slides/24.webp` — Added WebP export for slide 24
+- `A` `slides/thumbs/01.webp` — Added WebP thumbnail for slide 01
+- `A` `slides/thumbs/02.webp` — Added WebP thumbnail for slide 02
+- `A` `slides/thumbs/03.webp` — Added WebP thumbnail for slide 03
+- `A` `slides/thumbs/04.webp` — Added WebP thumbnail for slide 04
+- `A` `slides/thumbs/05.webp` — Added WebP thumbnail for slide 05
+- `A` `slides/thumbs/06.webp` — Added WebP thumbnail for slide 06
+- `A` `slides/thumbs/07.webp` — Added WebP thumbnail for slide 07
+- `A` `slides/thumbs/08.webp` — Added WebP thumbnail for slide 08
+- `A` `slides/thumbs/09.webp` — Added WebP thumbnail for slide 09
+- `A` `slides/thumbs/10.webp` — Added WebP thumbnail for slide 10
+- `A` `slides/thumbs/11.webp` — Added WebP thumbnail for slide 11
+- `A` `slides/thumbs/12.webp` — Added WebP thumbnail for slide 12
+- `A` `slides/thumbs/13.webp` — Added WebP thumbnail for slide 13
+- `A` `slides/thumbs/14.webp` — Added WebP thumbnail for slide 14
+- `A` `slides/thumbs/15.webp` — Added WebP thumbnail for slide 15
+- `A` `slides/thumbs/16.webp` — Added WebP thumbnail for slide 16
+- `A` `slides/thumbs/17.webp` — Added WebP thumbnail for slide 17
+- `A` `slides/thumbs/18.webp` — Added WebP thumbnail for slide 18
+- `A` `slides/thumbs/19.webp` — Added WebP thumbnail for slide 19
+- `A` `slides/thumbs/20.webp` — Added WebP thumbnail for slide 20
+- `A` `slides/thumbs/21.webp` — Added WebP thumbnail for slide 21
+- `A` `slides/thumbs/22.webp` — Added WebP thumbnail for slide 22
+- `A` `slides/thumbs/23.webp` — Added WebP thumbnail for slide 23
+- `A` `slides/thumbs/24.webp` — Added WebP thumbnail for slide 24
 
 </details>
 
-## `2419b5f` · 2026-11-06 — Update script reference and formatting in README.id.md
+## `2419b5f` (2026-11-06): Update script reference and formatting in README.id.md
 
-- **Summary:** Updated the R script filename reference (`PCA & CLUSTER.R`) and cleaned line endings in `README.id.md`.
-- **Changed files (1):**
-  - `M` `README.id.md`
+Updated the R script filename reference from the draft name to `PCA & CLUSTER.R` and normalized the trailing newline in `README.id.md`.
 
-## `ce35cd2` · 2026-11-06 — Update script reference in README.md
+### Changed files (1)
 
-- **Summary:** Updated the R script filename reference to `PCA & CLUSTER.R` in `README.md`.
-- **Changed files (1):**
-  - `M` `README.md`
+- `M` `README.id.md` — Fixed R script filename reference to `PCA & CLUSTER.R` and trailing newline
 
-## `e4da87d` · 2026-11-06 — Upload updated bilingual README.md and README.id.md
+## `ce35cd2` (2026-11-06): Update script reference in README.md
 
-- **Summary:** Uploaded rewritten `README.md` and `README.id.md` with consistent bilingual documentation.
-- **Changed files (2):**
-  - `A` `README.id.md`
-  - `A` `README.md`
+Updated the R script filename reference from the draft name to `PCA & CLUSTER.R` in `README.md`.
 
-## `b3ff32c` · 2026-11-06 — Remove temporary README_EN.md
+### Changed files (1)
 
-- **Summary:** Deleted `README_EN.md` after consolidating documentation into `README.md` and `README.id.md`.
-- **Changed files (1):**
-  - `D` `README_EN.md`
+- `M` `README.md` — Fixed R script filename reference to `PCA & CLUSTER.R`
 
-## `d69865d` · 2026-11-06 — Remove initial README.md prior to bilingual split
+## `e4da87d` (2026-11-06): Upload updated bilingual README.md and README.id.md
 
-- **Summary:** Deleted the initial `README.md` before uploading the paired English and Indonesian files.
-- **Changed files (1):**
-  - `D` `README.md`
+Uploaded the finalized bilingual `README.md` and `README.id.md` files with matching sections, findings, and cross-language links.
 
-## `d357c48` · 2026-11-06 — Upload English README_EN.md draft
+### Changed files (2)
 
-- **Summary:** Uploaded `README_EN.md` containing the English version of the project documentation.
-- **Changed files (1):**
-  - `A` `README_EN.md`
+- `A` `README.id.md` — Added finalized Indonesian README documentation
+- `A` `README.md` — Added finalized English README documentation
 
-## `5cc6012` · 2026-11-06 — Initial upload of PCA & K-Means R script, paper, slides, and README
+## `b3ff32c` (2026-11-06): Remove temporary README_EN.md
 
-- **Summary:** Uploaded `PCA & CLUSTER.R`, `Paper.pdf`, `Slide.pdf`, and initial `README.md` covering the 145-country World Happiness Report clustering.
-- **Changed files (4):**
-  - `A` `PCA & CLUSTER.R`
-  - `A` `Paper.pdf`
-  - `A` `README.md`
-  - `A` `Slide.pdf`
+Deleted the temporary `README_EN.md` file after consolidating the bilingual documentation into `README.md` and `README.id.md`.
+
+### Changed files (1)
+
+- `D` `README_EN.md` — Deleted temporary English draft README
+
+## `d69865d` (2026-11-06): Remove initial README.md prior to bilingual split
+
+Deleted the initial `README.md` file before uploading the paired English (`README.md`) and Indonesian (`README.id.md`) versions.
+
+### Changed files (1)
+
+- `D` `README.md` — Deleted initial single-file README
+
+## `d357c48` (2026-11-06): Upload English README_EN.md draft
+
+Uploaded `README_EN.md` as an initial English draft of the Global Well-Being project documentation.
+
+### Changed files (1)
+
+- `A` `README_EN.md` — Added initial English draft README
+
+## `5cc6012` (2026-11-06): Initial upload of PCA and K-Means R script, paper, slides, and README
+
+Uploaded the multivariate analysis R script (`PCA & CLUSTER.R`), written report (`Paper.pdf`), presentation deck (`Slide.pdf`), and initial `README.md` analyzing 145 countries from the 2025 World Happiness Report.
+
+### What changed
+
+- **Multivariate R pipeline (`PCA & CLUSTER.R`):** Added data cleaning, KMO/Bartlett assumption checks, Mahalanobis outlier detection, PCA extraction, Elbow/Silhouette K-Means clustering, and cluster profiling.
+- **Reports and documentation (`Paper.pdf`, `Slide.pdf`, `README.md`):** Uploaded the Indonesian report, slide deck PDF, and initial repository README.
+
+### Changed files (4)
+
+- `A` `PCA & CLUSTER.R` — Added end-to-end R script for PCA and K-Means clustering
+- `A` `Paper.pdf` — Added full written report PDF in Indonesian
+- `A` `README.md` — Added initial repository README
+- `A` `Slide.pdf` — Added presentation slide deck PDF in Indonesian

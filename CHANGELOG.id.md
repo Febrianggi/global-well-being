@@ -6,124 +6,210 @@ Riwayat perubahan per commit beserta daftar berkas yang berubah di repositori in
 
 Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
-## `ab68251` · 2026-11-30 — Menghapus CSS dan kode R tak terpakai, menerjemahkan komentar R ke Inggris, serta memperbaiki jumlah slide di README
+## Daftar Isi
 
-- **Ringkasan:** Membersihkan CSS tidak terpakai di `index.html`, merapikan kode dan menerjemahkan komentar di `PCA & CLUSTER.R` ke bahasa Inggris, serta memperbaiki jumlah slide pada `README.md` dan `README.id.md`.
-- **Berkas berubah (4):**
-  - `M` `PCA & CLUSTER.R`
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `index.html`
+- [2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
+- [`09cc0a0` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa dan menautkannya dari README](#09cc0a0-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-dan-menautkannya-dari-readme)
+- [`ab68251` · 2026-11-30 — Menghapus CSS dan kode R tak terpakai, menerjemahkan komentar R, memperbaiki jumlah slide](#ab68251-2026-11-30-menghapus-css-dan-kode-r-tak-terpakai-menerjemahkan-komentar-r-memperbaiki-jumlah-slide)
+- [`da92fb7` · 2026-11-26 — Menempatkan temuan utama di awal dan menambah panduan slide web serta server lokal di README](#da92fb7-2026-11-26-menempatkan-temuan-utama-di-awal-dan-menambah-panduan-slide-web-serta-server-lokal-di-readme)
+- [`7a45615` · 2026-11-15 — Menambahkan slide presentasi sebagai halaman web interaktif](#7a45615-2026-11-15-menambahkan-slide-presentasi-sebagai-halaman-web-interaktif)
+- [`2419b5f` · 2026-11-06 — Memperbarui nama skrip dan format baris di README.id.md](#2419b5f-2026-11-06-memperbarui-nama-skrip-dan-format-baris-di-readmeidmd)
+- [`ce35cd2` · 2026-11-06 — Memperbarui nama skrip R di README.md](#ce35cd2-2026-11-06-memperbarui-nama-skrip-r-di-readmemd)
+- [`e4da87d` · 2026-11-06 — Mengunggah pembaruan README.md dan README.id.md dwibahasa](#e4da87d-2026-11-06-mengunggah-pembaruan-readmemd-dan-readmeidmd-dwibahasa)
+- [`b3ff32c` · 2026-11-06 — Menghapus berkas sementara README_EN.md](#b3ff32c-2026-11-06-menghapus-berkas-sementara-readme_enmd)
+- [`d69865d` · 2026-11-06 — Menghapus README.md awal menjelang pemisahan dwibahasa](#d69865d-2026-11-06-menghapus-readmemd-awal-menjelang-pemisahan-dwibahasa)
+- [`d357c48` · 2026-11-06 — Mengunggah draf README_EN.md berbahasa Inggris](#d357c48-2026-11-06-mengunggah-draf-readme_enmd-berbahasa-inggris)
+- [`5cc6012` · 2026-11-06 — Unggahan awal skrip R PCA dan K-Means, makalah, slide, dan README](#5cc6012-2026-11-06-unggahan-awal-skrip-r-pca-dan-k-means-makalah-slide-dan-readme)
 
-## `da92fb7` · 2026-11-26 — Menempatkan temuan utama di awal dan menambah panduan slide web serta server lokal di README
+## 2026-12-07: Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas
 
-- **Ringkasan:** Memperbarui `README.md` dan `README.id.md` untuk menonjolkan temuan utama PCA dan K-Means di bagian awal serta mendokumentasikan slide web dan cara menjalankan di lokal.
-- **Berkas berubah (2):**
-  - `M` `README.id.md`
-  - `M` `README.md`
+Merombak kedua catatan perubahan dwibahasa untuk mengisi commit `09cc0a0` yang belum tercatat, menambahkan daftar isi yang dapat diklik, memperluas penjelasan setiap commit dengan ringkasan naratif dan poin perubahan, serta memberi keterangan pada tiap berkas.
 
-## `7a45615` · 2026-11-15 — Menambahkan slide presentasi sebagai halaman web interaktif
+### Ringkasan perubahan
 
-- **Ringkasan:** Menambahkan `index.html` beserta 24 gambar slide WebP (`slides/01.webp`–`24.webp`) dan thumbnail (`slides/thumbs/`), serta menautkannya di kedua README.
+- **Pengisian riwayat commit (`CHANGELOG.md`, `CHANGELOG.id.md`):** Menambahkan entri `09cc0a0` dari `2026-12-06` di atas seluruh commit sebelumnya secara berurutan dari terbaru.
+- **Navigasi dan anotasi terstruktur (`CHANGELOG.md`, `CHANGELOG.id.md`):** Menambahkan bagian `## Daftar Isi` dengan anchor bertanda hubung tunggal yang kompatibel dengan GitHub, ringkasan naratif, poin `### Ringkasan perubahan` untuk commit substantif, dan keterangan status `A`/`M`/`D`/`R` pada setiap berkas.
+
+### Berkas berubah (2)
+
+- `M` `CHANGELOG.id.md` — Menulis ulang catatan perubahan bahasa Indonesia dengan daftar isi, pengisian commit `09cc0a0`, ringkasan naratif, dan penjelasan berkas
+- `M` `CHANGELOG.md` — Menulis ulang catatan perubahan bahasa Inggris dengan daftar isi, pengisian commit `09cc0a0`, ringkasan naratif, dan penjelasan berkas
+
+## `09cc0a0` (2026-12-06): Menambahkan catatan perubahan dwibahasa dan menautkannya dari README
+
+Menambahkan catatan perubahan awal per commit dalam bahasa Inggris dan Indonesia serta menautkannya pada tabel struktur repositori di kedua berkas README.
+
+### Ringkasan perubahan
+
+- **Catatan perubahan awal (`CHANGELOG.md`, `CHANGELOG.id.md`):** Membuat catatan perubahan dwibahasa yang mendokumentasikan riwayat commit dari `5cc6012` hingga `ab68251`.
+- **Tabel struktur README (`README.md`, `README.id.md`):** Menambahkan baris tautan ke `CHANGELOG.md` dan `CHANGELOG.id.md` pada tabel struktur repositori masing-masing.
+
+### Berkas berubah (4)
+
+- `A` `CHANGELOG.id.md` — Menambahkan catatan perubahan awal per commit dalam bahasa Indonesia
+- `A` `CHANGELOG.md` — Menambahkan catatan perubahan awal per commit dalam bahasa Inggris
+- `M` `README.id.md` — Menambahkan baris catatan perubahan pada tabel struktur README bahasa Indonesia
+- `M` `README.md` — Menambahkan baris catatan perubahan pada tabel struktur README bahasa Inggris
+
+## `ab68251` (2026-11-30): Menghapus CSS dan kode R tak terpakai, menerjemahkan komentar R, memperbaiki jumlah slide
+
+Membersihkan variabel dan selektor CSS yang tidak terpakai pada penampil slide web, menghapus kode mati dan menerjemahkan komentar internal ke bahasa Inggris di `PCA & CLUSTER.R`, serta memperbaiki jumlah slide pada kedua README dari 25 menjadi 24.
+
+### Ringkasan perubahan
+
+- **Pembersihan CSS penampil web (`index.html`):** Menghapus deklarasi CSS `--acc`, `--green`, `.grid[hidden]`, dan `.sr` yang tidak dipakai.
+- **Perapian skrip R (`PCA & CLUSTER.R`):** Menerjemahkan tajuk bagian dan komentar internal ke bahasa Inggris sambil mempertahankan keluaran konsol/plot berbahasa Indonesia dan menghapus blok kode mati.
+- **Koreksi README (`README.md`, `README.id.md`):** Memperbaiki jumlah slide dari 25 menjadi 24 (`slides/01.webp`–`24.webp`) dan memperbarui catatan bahwa komentar kode R berbahasa Inggris.
+
+### Berkas berubah (4)
+
+- `M` `PCA & CLUSTER.R` — Membersihkan kode R tak terpakai dan menerjemahkan komentar bagian/baris ke bahasa Inggris
+- `M` `README.id.md` — Memperbaiki jumlah slide (25 menjadi 24) dan memperbarui catatan bahasa komentar R
+- `M` `README.md` — Memperbaiki jumlah slide (25 menjadi 24) dan memperbarui catatan bahasa komentar R
+- `M` `index.html` — Menghapus variabel CSS tak terpakai (`--acc`, `--green`) serta aturan mati `.grid[hidden]` dan `.sr`
+
+## `da92fb7` (2026-11-26): Menempatkan temuan utama di awal dan menambah panduan slide web serta server lokal di README
+
+Menata ulang kedua README dwibahasa agar temuan utama PCA dan K-Means langsung muncul di bagian atas serta menambahkan panduan jelas untuk melihat slide web dan menjalankan server HTTP lokal.
+
+### Ringkasan perubahan
+
+- **Susunan temuan di awal (`README.md`, `README.id.md`):** Memindahkan hasil penapisan variabel (penghapusan `Generosity` dengan KMO 0,36 dan uji Bartlett), 88,172% varians dari 3 PC, serta ringkasan klaster `k = 2` (67 dan 78 negara) ke bagian `## Temuan utama`.
+- **Panduan slide web dan server lokal (`README.md`, `README.id.md`):** Menambahkan petunjuk navigasi `index.html` (tombol panah, kisi thumbnail, layar penuh), perintah `python -m http.server 8000`, dan tabel struktur repositori.
+
+### Berkas berubah (2)
+
+- `M` `README.id.md` — Menonjolkan temuan utama di awal serta menambahkan panduan navigasi slide web dan server lokal dalam bahasa Indonesia
+- `M` `README.md` — Menonjolkan temuan utama di awal serta menambahkan panduan navigasi slide web dan server lokal dalam bahasa Inggris
+
+## `7a45615` (2026-11-15): Menambahkan slide presentasi sebagai halaman web interaktif
+
+Membangun penampil slide interaktif berbasis browser (`index.html`) lengkap dengan 24 slide WebP beresolusi penuh dan 24 gambar thumbnail, lalu menautkan halaman tersebut di bagian atas kedua README.
+
+### Ringkasan perubahan
+
+- **Penampil slide browser (`index.html`):** Menambahkan halaman presentasi bertema gelap responsif dengan navigasi tombol/keyboard, bilah progres, kisi thumbnail semua slide, mode layar penuh, dan tautan unduhan PDF.
+- **Aset slide WebP (`slides/01.webp`–`24.webp`, `slides/thumbs/01.webp`–`24.webp`):** Mengekspor seluruh 24 slide presentasi beserta thumbnail-nya untuk pemuatan cepat di browser.
+- **Tautan di README (`README.md`, `README.id.md`):** Menambahkan URL slide daring GitHub Pages (`https://febrianggi.github.io/global-well-being/`) di bagian atas kedua README.
+
 <details>
 <summary>Berkas berubah (51)</summary>
 
-- `M` `README.id.md`
-- `M` `README.md`
-- `A` `index.html`
-- `A` `slides/01.webp`
-- `A` `slides/02.webp`
-- `A` `slides/03.webp`
-- `A` `slides/04.webp`
-- `A` `slides/05.webp`
-- `A` `slides/06.webp`
-- `A` `slides/07.webp`
-- `A` `slides/08.webp`
-- `A` `slides/09.webp`
-- `A` `slides/10.webp`
-- `A` `slides/11.webp`
-- `A` `slides/12.webp`
-- `A` `slides/13.webp`
-- `A` `slides/14.webp`
-- `A` `slides/15.webp`
-- `A` `slides/16.webp`
-- `A` `slides/17.webp`
-- `A` `slides/18.webp`
-- `A` `slides/19.webp`
-- `A` `slides/20.webp`
-- `A` `slides/21.webp`
-- `A` `slides/22.webp`
-- `A` `slides/23.webp`
-- `A` `slides/24.webp`
-- `A` `slides/thumbs/01.webp`
-- `A` `slides/thumbs/02.webp`
-- `A` `slides/thumbs/03.webp`
-- `A` `slides/thumbs/04.webp`
-- `A` `slides/thumbs/05.webp`
-- `A` `slides/thumbs/06.webp`
-- `A` `slides/thumbs/07.webp`
-- `A` `slides/thumbs/08.webp`
-- `A` `slides/thumbs/09.webp`
-- `A` `slides/thumbs/10.webp`
-- `A` `slides/thumbs/11.webp`
-- `A` `slides/thumbs/12.webp`
-- `A` `slides/thumbs/13.webp`
-- `A` `slides/thumbs/14.webp`
-- `A` `slides/thumbs/15.webp`
-- `A` `slides/thumbs/16.webp`
-- `A` `slides/thumbs/17.webp`
-- `A` `slides/thumbs/18.webp`
-- `A` `slides/thumbs/19.webp`
-- `A` `slides/thumbs/20.webp`
-- `A` `slides/thumbs/21.webp`
-- `A` `slides/thumbs/22.webp`
-- `A` `slides/thumbs/23.webp`
-- `A` `slides/thumbs/24.webp`
+- `M` `README.id.md` — Menambahkan tautan slide daring pada README bahasa Indonesia
+- `M` `README.md` — Menambahkan tautan slide daring pada README bahasa Inggris
+- `A` `index.html` — Menambahkan penampil slide presentasi interaktif bertema gelap di browser
+- `A` `slides/01.webp` — Menambahkan ekspor gambar WebP untuk slide 01
+- `A` `slides/02.webp` — Menambahkan ekspor gambar WebP untuk slide 02
+- `A` `slides/03.webp` — Menambahkan ekspor gambar WebP untuk slide 03
+- `A` `slides/04.webp` — Menambahkan ekspor gambar WebP untuk slide 04
+- `A` `slides/05.webp` — Menambahkan ekspor gambar WebP untuk slide 05
+- `A` `slides/06.webp` — Menambahkan ekspor gambar WebP untuk slide 06
+- `A` `slides/07.webp` — Menambahkan ekspor gambar WebP untuk slide 07
+- `A` `slides/08.webp` — Menambahkan ekspor gambar WebP untuk slide 08
+- `A` `slides/09.webp` — Menambahkan ekspor gambar WebP untuk slide 09
+- `A` `slides/10.webp` — Menambahkan ekspor gambar WebP untuk slide 10
+- `A` `slides/11.webp` — Menambahkan ekspor gambar WebP untuk slide 11
+- `A` `slides/12.webp` — Menambahkan ekspor gambar WebP untuk slide 12
+- `A` `slides/13.webp` — Menambahkan ekspor gambar WebP untuk slide 13
+- `A` `slides/14.webp` — Menambahkan ekspor gambar WebP untuk slide 14
+- `A` `slides/15.webp` — Menambahkan ekspor gambar WebP untuk slide 15
+- `A` `slides/16.webp` — Menambahkan ekspor gambar WebP untuk slide 16
+- `A` `slides/17.webp` — Menambahkan ekspor gambar WebP untuk slide 17
+- `A` `slides/18.webp` — Menambahkan ekspor gambar WebP untuk slide 18
+- `A` `slides/19.webp` — Menambahkan ekspor gambar WebP untuk slide 19
+- `A` `slides/20.webp` — Menambahkan ekspor gambar WebP untuk slide 20
+- `A` `slides/21.webp` — Menambahkan ekspor gambar WebP untuk slide 21
+- `A` `slides/22.webp` — Menambahkan ekspor gambar WebP untuk slide 22
+- `A` `slides/23.webp` — Menambahkan ekspor gambar WebP untuk slide 23
+- `A` `slides/24.webp` — Menambahkan ekspor gambar WebP untuk slide 24
+- `A` `slides/thumbs/01.webp` — Menambahkan thumbnail WebP untuk slide 01
+- `A` `slides/thumbs/02.webp` — Menambahkan thumbnail WebP untuk slide 02
+- `A` `slides/thumbs/03.webp` — Menambahkan thumbnail WebP untuk slide 03
+- `A` `slides/thumbs/04.webp` — Menambahkan thumbnail WebP untuk slide 04
+- `A` `slides/thumbs/05.webp` — Menambahkan thumbnail WebP untuk slide 05
+- `A` `slides/thumbs/06.webp` — Menambahkan thumbnail WebP untuk slide 06
+- `A` `slides/thumbs/07.webp` — Menambahkan thumbnail WebP untuk slide 07
+- `A` `slides/thumbs/08.webp` — Menambahkan thumbnail WebP untuk slide 08
+- `A` `slides/thumbs/09.webp` — Menambahkan thumbnail WebP untuk slide 09
+- `A` `slides/thumbs/10.webp` — Menambahkan thumbnail WebP untuk slide 10
+- `A` `slides/thumbs/11.webp` — Menambahkan thumbnail WebP untuk slide 11
+- `A` `slides/thumbs/12.webp` — Menambahkan thumbnail WebP untuk slide 12
+- `A` `slides/thumbs/13.webp` — Menambahkan thumbnail WebP untuk slide 13
+- `A` `slides/thumbs/14.webp` — Menambahkan thumbnail WebP untuk slide 14
+- `A` `slides/thumbs/15.webp` — Menambahkan thumbnail WebP untuk slide 15
+- `A` `slides/thumbs/16.webp` — Menambahkan thumbnail WebP untuk slide 16
+- `A` `slides/thumbs/17.webp` — Menambahkan thumbnail WebP untuk slide 17
+- `A` `slides/thumbs/18.webp` — Menambahkan thumbnail WebP untuk slide 18
+- `A` `slides/thumbs/19.webp` — Menambahkan thumbnail WebP untuk slide 19
+- `A` `slides/thumbs/20.webp` — Menambahkan thumbnail WebP untuk slide 20
+- `A` `slides/thumbs/21.webp` — Menambahkan thumbnail WebP untuk slide 21
+- `A` `slides/thumbs/22.webp` — Menambahkan thumbnail WebP untuk slide 22
+- `A` `slides/thumbs/23.webp` — Menambahkan thumbnail WebP untuk slide 23
+- `A` `slides/thumbs/24.webp` — Menambahkan thumbnail WebP untuk slide 24
 
 </details>
 
-## `2419b5f` · 2026-11-06 — Memperbarui nama skrip dan format baris di README.id.md
+## `2419b5f` (2026-11-06): Memperbarui nama skrip dan format baris di README.id.md
 
-- **Ringkasan:** Memperbarui referensi nama skrip R (`PCA & CLUSTER.R`) dan merapikan akhir baris pada `README.id.md`.
-- **Berkas berubah (1):**
-  - `M` `README.id.md`
+Memperbarui rujukan nama skrip R dari nama draf menjadi `PCA & CLUSTER.R` serta merapikan baris akhir pada `README.id.md`.
 
-## `ce35cd2` · 2026-11-06 — Memperbarui nama skrip R di README.md
+### Berkas berubah (1)
 
-- **Ringkasan:** Memperbarui referensi nama skrip R menjadi `PCA & CLUSTER.R` pada `README.md`.
-- **Berkas berubah (1):**
-  - `M` `README.md`
+- `M` `README.id.md` — Memperbarui rujukan nama skrip R menjadi `PCA & CLUSTER.R` dan baris akhir berkas
 
-## `e4da87d` · 2026-11-06 — Mengunggah pembaruan README.md dan README.id.md dwibahasa
+## `ce35cd2` (2026-11-06): Memperbarui nama skrip R di README.md
 
-- **Ringkasan:** Mengunggah `README.md` dan `README.id.md` yang telah ditulis ulang dengan dokumentasi dwibahasa yang konsisten.
-- **Berkas berubah (2):**
-  - `A` `README.id.md`
-  - `A` `README.md`
+Memperbarui rujukan nama skrip R dari nama draf menjadi `PCA & CLUSTER.R` pada `README.md`.
 
-## `b3ff32c` · 2026-11-06 — Menghapus berkas sementara README_EN.md
+### Berkas berubah (1)
 
-- **Ringkasan:** Menghapus `README_EN.md` setelah dokumentasi dirapikan ke `README.md` dan `README.id.md`.
-- **Berkas berubah (1):**
-  - `D` `README_EN.md`
+- `M` `README.md` — Memperbarui rujukan nama skrip R menjadi `PCA & CLUSTER.R`
 
-## `d69865d` · 2026-11-06 — Menghapus README.md awal menjelang pemisahan dwibahasa
+## `e4da87d` (2026-11-06): Mengunggah pembaruan README.md dan README.id.md dwibahasa
 
-- **Ringkasan:** Menghapus `README.md` awal sebelum mengunggah pasangan berkas bahasa Inggris dan Indonesia.
-- **Berkas berubah (1):**
-  - `D` `README.md`
+Mengunggah pasangan berkas dokumentasi akhir `README.md` dan `README.id.md` dengan susunan bagian, ringkasan temuan, dan tautan antarbahasa yang seragam.
 
-## `d357c48` · 2026-11-06 — Mengunggah draf README_EN.md berbahasa Inggris
+### Berkas berubah (2)
 
-- **Ringkasan:** Mengunggah `README_EN.md` berisi versi bahasa Inggris dari dokumentasi proyek.
-- **Berkas berubah (1):**
-  - `A` `README_EN.md`
+- `A` `README.id.md` — Menambahkan dokumentasi README bahasa Indonesia versi akhir
+- `A` `README.md` — Menambahkan dokumentasi README bahasa Inggris versi akhir
 
-## `5cc6012` · 2026-11-06 — Unggahan awal skrip R PCA & K-Means, makalah, slide, dan README
+## `b3ff32c` (2026-11-06): Menghapus berkas sementara README_EN.md
 
-- **Ringkasan:** Mengunggah `PCA & CLUSTER.R`, `Paper.pdf`, `Slide.pdf`, dan `README.md` awal mengenai pengelompokan 145 negara World Happiness Report.
-- **Berkas berubah (4):**
-  - `A` `PCA & CLUSTER.R`
-  - `A` `Paper.pdf`
-  - `A` `README.md`
-  - `A` `Slide.pdf`
+Menghapus berkas sementara `README_EN.md` setelah dokumentasi dwibahasa dirapikan ke `README.md` dan `README.id.md`.
+
+### Berkas berubah (1)
+
+- `D` `README_EN.md` — Menghapus berkas draf sementara bahasa Inggris
+
+## `d69865d` (2026-11-06): Menghapus README.md awal menjelang pemisahan dwibahasa
+
+Menghapus `README.md` versi awal sebelum mengunggah pasangan berkas bahasa Inggris (`README.md`) dan bahasa Indonesia (`README.id.md`).
+
+### Berkas berubah (1)
+
+- `D` `README.md` — Menghapus README awal sebelum pemisahan dwibahasa
+
+## `d357c48` (2026-11-06): Mengunggah draf README_EN.md berbahasa Inggris
+
+Mengunggah `README_EN.md` sebagai draf awal dokumentasi proyek Global Well-Being dalam bahasa Inggris.
+
+### Berkas berubah (1)
+
+- `A` `README_EN.md` — Menambahkan draf awal README berbahasa Inggris
+
+## `5cc6012` (2026-11-06): Unggahan awal skrip R PCA dan K-Means, makalah, slide, dan README
+
+Mengunggah skrip R analisis multivariat (`PCA & CLUSTER.R`), makalah laporan (`Paper.pdf`), materi presentasi (`Slide.pdf`), dan `README.md` awal untuk pengelompokan 145 negara dari World Happiness Report 2025.
+
+### Ringkasan perubahan
+
+- **Alur analisis R (`PCA & CLUSTER.R`):** Menyertakan pembersihan data, uji KMO/Bartlett, deteksi outlier jarak Mahalanobis, ekstraksi PCA, klasterisasi K-Means dengan Elbow dan Silhouette, serta profil klaster.
+- **Laporan dan dokumentasi (`Paper.pdf`, `Slide.pdf`, `README.md`):** Mengunggah makalah berbahasa Indonesia, PDF slide presentasi, dan dokumentasi awal repositori.
+
+### Berkas berubah (4)
+
+- `A` `PCA & CLUSTER.R` — Menambahkan skrip R lengkap untuk analisis PCA dan klasterisasi K-Means
+- `A` `Paper.pdf` — Menambahkan laporan tertulis lengkap berformat PDF dalam bahasa Indonesia
+- `A` `README.md` — Menambahkan dokumentasi awal repositori
+- `A` `Slide.pdf` — Menambahkan berkas slide presentasi PDF dalam bahasa Indonesia

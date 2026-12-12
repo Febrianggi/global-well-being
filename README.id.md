@@ -9,7 +9,7 @@ Analisis multivariat dengan R yang mereduksi dimensi dan mengelompokkan 145 nega
 
 ## Temuan utama
 
-- **Penyaringan variabel:** Dari enam indikator awal, `Generosity` dikeluarkan karena nilai KMO-nya hanya **0,36** (di bawah ambang kelayakan 0,5). Pada lima indikator tersisa, uji Bartlett signifikan sangat kuat (chi-square **271,634**, `p` ≈ `1,5 × 10^-52`), sehingga korelasinya layak untuk PCA.
+- **Penyaringan variabel:** Dari enam indikator awal, `Generosity` dikeluarkan karena nilai MSA individualnya hanya **0,36** (di bawah ambang kelayakan 0,5). Pada lima indikator tersisa, uji Bartlett signifikan sangat kuat (chi-square **271,634**, `p` ≈ `1,5 × 10^-52`), sehingga korelasinya layak untuk PCA.
 - **Tiga komponen utama menjelaskan 88,172% keragaman total** (eigenvalue PC1 sebesar **2,821**):
   - **PC1:** Dimensi kesejahteraan umum (`Log GDP per capita`, `Social support`, `Healthy life expectancy`).
   - **PC2:** Didominasi oleh `Perceptions of corruption`.
@@ -34,11 +34,11 @@ Analisis diawali enam variabel World Happiness Report (`Log GDP per capita`, `So
 
 [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) menjalankan lima tahap dari awal hingga profil klaster:
 
-1. **Pembersihan data:** Membuang baris dengan nilai hilang (147 menjadi 145 negara) dan standardisasi z-score.
-2. **Uji asumsi:** KMO, Bartlett's test of sphericity, boxplot, dan jarak Mahalanobis untuk outlier.
-3. **PCA:** Tabel eigenvalue, scree plot, loading plot, biplot, dan persamaan tiap komponen.
+1. **Penyiapan data.** Gunakan baris yang lengkap pada keenam indikator untuk penyaringan dan profil (147 menjadi 145 negara dalam penelitian).
+2. **Penyaringan.** Tampilkan KMO keseluruhan dan MSA tiap indikator sebelum dan sesudah mengeluarkan `Generosity`. Standardisasi lima indikator tersisa untuk uji Bartlett, pemeriksaan pencilan, dan PCA.
+3. **PCA.** Rekomendasi mengambil nilai terbesar antara banyaknya eigenvalue di atas satu dan jumlah PC pertama yang mencapai 70% variansi kumulatif. K-Means menggunakan minimal tiga PC untuk mempertahankan ketiga sumbu yang dibahas di laporan. Ringkasan menampilkan kedua jumlah dan variansi kumulatif PC yang dipakai.
 4. **K-Means pada skor PCA:** Membandingkan `k` dengan metode Elbow dan Silhouette (`set.seed(42)`).
-5. **Profil klaster:** Menghitung rata-rata variabel asli per klaster beserta daftar negara anggotanya.
+5. **Profil klaster.** Hitung rata-rata keenam indikator asli, termasuk `Generosity`, dan tampilkan daftar negara anggota.
 
 ## Cara menjalankan di lokal
 
@@ -63,16 +63,18 @@ install.packages(c(
 ))
 ```
 
-Dataset mentah tidak disertakan di repositori ini. Unduh data World Happiness Report 2025 dari https://data.worldhappiness.report lalu simpan sebagai CSV dengan pemisah titik koma (`;`) dan desimal koma (`,`) sesuai urutan kolom berikut:
+Unduh data tahun 2025 dari https://data.worldhappiness.report. Data mentah tidak disertakan. Gunakan CSV UTF-8 dengan pemisah titik koma dan desimal koma. Urutan kolom bebas. Gunakan satu baris per negara dan nama kolom yang unik.
 
-| Kolom | Isi |
+| Isian | Nama kolom yang diterima |
 |---|---|
-| 1 | Year |
-| 2 | Rank |
-| 3 | Country name |
-| 4 sampai 9 | Log GDP, Social support, Healthy life expectancy, Freedom, Generosity, Perceptions of corruption |
+| Negara | `Country name` atau `Country` |
+| Indikator | `Log GDP`, `Social support`, `Healthy life expectancy`, `Freedom`, `Generosity`, `Perceptions of corruption` |
+| Nama panjang yang juga diterima | `Log GDP per capita`, `Healthy life expectancy at birth`, `Freedom to make life choices` |
+| Opsional | Jika ada, `Year` harus bernilai 2025. Kolom `Rank` diabaikan. |
 
-Buka [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) di RStudio lalu jalankan. Dialog `file.choose()` akan meminta Anda memilih file CSV tersebut. Dengan `seed = 42`, hasil pembagian 67/78 negara dapat diulang persis.
+Jalankan [PCA & CLUSTER.R](PCA%20&%20CLUSTER.R) di sesi RStudio baru. Pilih CSV saat diminta. Periksa pembagian 67/78 yang dilaporkan menggunakan data asli dan seed 42.
+
+Untuk menguji seluruh skrip tanpa data asli, jalankan `Rscript tests/check_analysis.R` dari akar proyek. Contoh sintetis menguji rekomendasi dua PC dengan tiga PC yang dipakai. Pengujian ini tidak memvalidasi angka penelitian.
 
 ## Struktur repositori
 

@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
+- [2026-12-12: Memisahkan penyaringan indikator dan melaporkan PC yang digunakan](#2026-12-12-memisahkan-penyaringan-indikator-dan-melaporkan-pc-yang-digunakan)
+- [`0bcf2d1` · 2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#0bcf2d1-2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`09cc0a0` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa dan menautkannya dari README](#09cc0a0-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-dan-menautkannya-dari-readme)
 - [`ab68251` · 2026-11-30 — Menghapus CSS dan kode R tak terpakai, menerjemahkan komentar R, memperbaiki jumlah slide](#ab68251-2026-11-30-menghapus-css-dan-kode-r-tak-terpakai-menerjemahkan-komentar-r-memperbaiki-jumlah-slide)
 - [`da92fb7` · 2026-11-26 — Menempatkan temuan utama di awal dan menambah panduan slide web serta server lokal di README](#da92fb7-2026-11-26-menempatkan-temuan-utama-di-awal-dan-menambah-panduan-slide-web-serta-server-lokal-di-readme)
@@ -21,7 +22,26 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`d357c48` · 2026-11-06 — Mengunggah draf README_EN.md berbahasa Inggris](#d357c48-2026-11-06-mengunggah-draf-readme_enmd-berbahasa-inggris)
 - [`5cc6012` · 2026-11-06 — Unggahan awal skrip R PCA dan K-Means, makalah, slide, dan README](#5cc6012-2026-11-06-unggahan-awal-skrip-r-pca-dan-k-means-makalah-slide-dan-readme)
 
-## 2026-12-07: Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas
+## 2026-12-12: Memisahkan penyaringan indikator dan melaporkan PC yang digunakan
+
+Analisis kini memilih indikator berdasarkan nama dan mempertahankan keenamnya untuk penyaringan serta profil. PCA lima indikator dan ringkasan klaster memakai baris lengkap yang sama.
+
+### Ringkasan perubahan
+
+- **Input (`PCA & CLUSTER.R`)** memeriksa CSV dan menampilkan KMO serta MSA tiap indikator sebelum dan sesudah mengeluarkan Generosity dari PCA.
+- **Jumlah komponen (`PCA & CLUSTER.R`)** membedakan rekomendasi dari jumlah yang dipakai K-Means, minimal tiga PC. Variansi kumulatif mengikuti jumlah yang dipakai.
+- **Uji regresi (`tests/check_analysis.R`)** menjalankan skrip dengan posisi kolom acak, nilai hilang dan rekomendasi dua PC.
+
+### Berkas berubah (6)
+
+- `M` `CHANGELOG.id.md` — Mencatat perubahan dan hash sebelumnya dalam bahasa Indonesia.
+- `M` `CHANGELOG.md` — Mencatat perubahan dan hash sebelumnya dalam bahasa Inggris.
+- `M` `PCA & CLUSTER.R` — Memvalidasi nama kolom, menjaga profil dan menyelaraskan jumlah serta label komponen.
+- `M` `README.id.md` — Menjelaskan nama kolom CSV, pemilihan komponen dan uji sintetis dalam bahasa Indonesia.
+- `M` `README.md` — Menjelaskan nama kolom CSV, pemilihan komponen dan uji sintetis dalam bahasa Inggris.
+- `A` `tests/check_analysis.R` — Menguji alur dengan data sintetis dan memeriksa penolakan skema yang keliru.
+
+## `0bcf2d1` (2026-12-07): Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas
 
 Merombak kedua catatan perubahan dwibahasa untuk mengisi commit `09cc0a0` yang belum tercatat, menambahkan daftar isi yang dapat diklik, memperluas penjelasan setiap commit dengan ringkasan naratif dan poin perubahan, serta memberi keterangan pada tiap berkas.
 

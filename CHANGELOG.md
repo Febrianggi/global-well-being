@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-07 — Overhaul changelogs with Table of Contents and annotated file lists](#2026-12-07-overhaul-changelogs-with-table-of-contents-and-annotated-file-lists)
+- [2026-12-12: Separate indicator screening from PCA and report the PCs used](#2026-12-12-separate-indicator-screening-from-pca-and-report-the-pcs-used)
+- [`0bcf2d1` · 2026-12-07 — Overhaul changelogs with Table of Contents and annotated file lists](#0bcf2d1-2026-12-07-overhaul-changelogs-with-table-of-contents-and-annotated-file-lists)
 - [`09cc0a0` · 2026-12-06 — Add bilingual changelogs and link from READMEs](#09cc0a0-2026-12-06-add-bilingual-changelogs-and-link-from-readmes)
 - [`ab68251` · 2026-11-30 — Remove dead CSS and R code, translate R comments, fix slide count](#ab68251-2026-11-30-remove-dead-css-and-r-code-translate-r-comments-fix-slide-count)
 - [`da92fb7` · 2026-11-26 — Prioritize key findings and add web slides and run guide to README](#da92fb7-2026-11-26-prioritize-key-findings-and-add-web-slides-and-run-guide-to-readme)
@@ -21,7 +22,26 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`d357c48` · 2026-11-06 — Upload English README_EN.md draft](#d357c48-2026-11-06-upload-english-readme_enmd-draft)
 - [`5cc6012` · 2026-11-06 — Initial upload of PCA and K-Means R script, paper, slides, and README](#5cc6012-2026-11-06-initial-upload-of-pca-and-k-means-r-script-paper-slides-and-readme)
 
-## 2026-12-07: Overhaul changelogs with Table of Contents and annotated file lists
+## 2026-12-12: Separate indicator screening from PCA and report the PCs used
+
+The analysis now selects indicators by header and keeps all six for screening and profiles. The five-variable PCA and the cluster summary share the same complete cases and component counts.
+
+### What changed
+
+- **Input (`PCA & CLUSTER.R`)** validates the CSV and reports KMO and individual MSA before and after removing Generosity from PCA.
+- **Component counts (`PCA & CLUSTER.R`)** distinguish the recommendation from the minimum of three used by K-Means. Cumulative variance follows the actual count.
+- **Regression check (`tests/check_analysis.R`)** exercises the full script with shuffled columns, missing values and a two-PC recommendation.
+
+### Changed files (6)
+
+- `M` `CHANGELOG.id.md` — Record the update and previous hash in Indonesian.
+- `M` `CHANGELOG.md` — Record the update and previous hash in English.
+- `M` `PCA & CLUSTER.R` — Validate headers, preserve profiles and align component counts and labels.
+- `M` `README.id.md` — Explain CSV headers, component selection and the synthetic check in Indonesian.
+- `M` `README.md` — Explain CSV headers, component selection and the synthetic check in English.
+- `A` `tests/check_analysis.R` — Test the pipeline on synthetic data and reject malformed schemas.
+
+## `0bcf2d1` (2026-12-07): Overhaul changelogs with Table of Contents and annotated file lists
 
 Restructured both bilingual changelogs to back-fill commit `09cc0a0`, add a clickable Table of Contents, expand commit entries with narrative overviews and structured change bullets, and annotate every changed file.
 

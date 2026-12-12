@@ -9,7 +9,7 @@ A multivariate analysis in R that reduces and clusters 145 countries on well-bei
 
 ## Key findings
 
-- **Variable screening:** Out of six initial indicators, `Generosity` was removed because its KMO value was **0.36** (below the 0.5 threshold). On the remaining five indicators, Bartlett's test of sphericity is strongly significant (chi-square **271.634**, `p` ≈ `1.5 × 10^-52`), confirming adequate correlation for PCA.
+- **Variable screening:** Out of six initial indicators, `Generosity` was removed because its individual measure of sampling adequacy (MSA) was **0.36** (below the 0.5 threshold). On the remaining five indicators, Bartlett's test of sphericity is strongly significant (chi-square **271.634**, `p` ≈ `1.5 × 10^-52`), confirming adequate correlation for PCA.
 - **Three principal components explain 88.172% of total variance** (PC1 eigenvalue **2.821**):
   - **PC1:** General well-being (`Log GDP per capita`, `Social support`, `Healthy life expectancy`).
   - **PC2:** Dominated by `Perceptions of corruption`.
@@ -34,11 +34,11 @@ The analysis starts with six variables from the World Happiness Report (`Log GDP
 
 [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) executes five steps end to end:
 
-1. **Data preparation:** Drop rows with missing values (147 to 145 countries) and standardize with z-scores.
-2. **Assumption checks:** KMO, Bartlett's test of sphericity, boxplots, and Mahalanobis distance for outliers.
-3. **PCA:** Eigenvalue table, scree plot, loading plot, biplot, and component equations.
+1. **Data preparation.** Keep the same complete rows across all six indicators for screening and profiling (147 to 145 countries in the study).
+2. **Screening.** Report overall KMO and each MSA before and after removing `Generosity`. Standardize the remaining five indicators for Bartlett’s test, outlier checks and PCA.
+3. **PCA.** The recommended count is the larger of the number of eigenvalues above one and the first component count reaching 70% cumulative variance. K-Means uses at least three PCs to retain the three axes interpreted in the report. The summary gives both counts and the cumulative variance actually used.
 4. **K-Means on PCA scores:** Compare `k` with Elbow and Silhouette (`set.seed(42)`).
-5. **Cluster profiles:** Compute original-scale variable means per cluster and list member countries.
+5. **Cluster profiles.** Report means of all six original indicators, including `Generosity`, and list member countries.
 
 ## How to run locally
 
@@ -63,16 +63,18 @@ install.packages(c(
 ))
 ```
 
-The raw dataset is not bundled in this repository. Download the 2025 World Happiness Report data from https://data.worldhappiness.report and save it as a CSV using a semicolon (`;`) delimiter and comma (`,`) decimal separator with columns in this order:
+Download the 2025 data from https://data.worldhappiness.report. The raw data are not included. Save a UTF-8 CSV with a semicolon delimiter and decimal comma. Column order is arbitrary. Supply one row per country and unique column names.
 
-| Column | Content |
+| Field | Accepted headers |
 |---|---|
-| 1 | Year |
-| 2 | Rank |
-| 3 | Country name |
-| 4 to 9 | Log GDP, Social support, Healthy life expectancy, Freedom, Generosity, Perceptions of corruption |
+| Country | `Country name` or `Country` |
+| Indicators | `Log GDP`, `Social support`, `Healthy life expectancy`, `Freedom`, `Generosity`, `Perceptions of corruption` |
+| Long names also accepted | `Log GDP per capita`, `Healthy life expectancy at birth`, `Freedom to make life choices` |
+| Optional | `Year` must be 2025 when supplied. `Rank` is ignored. |
 
-Open [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) in RStudio and run it. A `file.choose()` dialog will prompt for the CSV file. With `seed = 42`, K-Means reproduces the 67/78 country split.
+Run [PCA & CLUSTER.R](PCA%20&%20CLUSTER.R) in a clean RStudio session. Choose the CSV when prompted. Check the reported 67/78 split against the original data using seed 42.
+
+To test the full script without the original data, run `Rscript tests/check_analysis.R` from the project root. The synthetic example checks a two-PC recommendation against three PCs used. It does not validate the published estimates.
 
 ## Repository structure
 

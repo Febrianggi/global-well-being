@@ -1,6 +1,6 @@
 # =============================================================================
 # MULTIVARIATE ANALYSIS: PCA & K-MEANS CLUSTERING
-# Data: World Happiness Report 2026 – Figure 2.1 (147 Countries, Year 2025)
+# Data: World Happiness Report 2025
 # Variables: Log GDP per capita, Social Support, Healthy Life Expectancy,
 #            Freedom to Make Life Choices, Generosity, Perceptions of Corruption
 # =============================================================================
@@ -23,53 +23,54 @@ set.seed(42)
 # 1.1 Load and Clean Data
 # -----------------------------------------------------------------------------
 
-# Read CSV file – file picker dialog opens automatically
-# Make sure the CSV uses ";" as delimiter and "," as decimal separator
-df_raw <- read.csv(file.choose(), header = TRUE, dec = ",", sep = ";")
-df_raw
-df_raw$Generosity<-NULL
-df_raw
+# Match the public WHR names and the short labels in the prepared CSV.
+read_whr <- function(path) {
+  raw <- read.csv2(path, check.names = FALSE, fileEncoding = "UTF-8-BOM",
+                   na.strings = c("", "NA"), strip.white = TRUE)
+  keys <- gsub("[^a-z0-9]", "", tolower(names(raw)))
+  keys <- sub("^explainedby", "", keys)
+  aliases <- list(
+    Country = c("countryname", "country"),
+    Log_GDP = c("loggdppercapita", "loggdpcapita", "loggedgdppercapita", "loggdp"),
+    Social_support = "socialsupport",
+    Healthy_life_exp = c("healthylifeexpectancyatbirth", "healthylifeexpectancy", "healthylifeexp"),
+    Freedom = c("freedomtomakelifechoices", "freedom"),
+    Generosity = "generosity",
+    Corruption = c("perceptionsofcorruption", "perceptionofcorruption", "corruption")
+  )
+  idx <- vapply(names(aliases), function(field) {
+    hit <- which(keys %in% aliases[[field]])
+    if (length(hit) != 1L) stop("Kolom hilang atau ganda: ", field)
+    hit
+  }, integer(1))
+  if (sum(keys == "year") > 1L) stop("Kolom Year ganda.")
+  if ("year" %in% keys && !all(raw[[match("year", keys)]] %in% 2025))
+    stop("Pilih hanya observasi 2025.")
+  data <- raw[, idx, drop = FALSE]
+  names(data) <- names(aliases)
+  data$Country <- trimws(data$Country)
+  if (anyNA(data$Country) || any(!nzchar(data$Country)) || anyDuplicated(data$Country))
+    stop("Nama negara harus terisi dan unik.")
+  if (!all(vapply(data[-1], is.numeric, logical(1))))
+    stop("Enam indikator harus numerik. Periksa pemisah dan tanda desimal.")
+  data <- data[complete.cases(data), , drop = FALSE]
+  if (nrow(data) <= 10L || any(!is.finite(as.matrix(data[-1]))) ||
+      any(vapply(data[-1], sd, numeric(1)) == 0))
+    stop("Perlu lebih dari 10 baris lengkap dan indikator berhingga yang bervariasi.")
+  data
+}
 
-# Display structure and first 5 rows for initial inspection
-cat("\n=== STRUKTUR DATA AWAL ===\n")
-glimpse(df_raw)
-cat("\n5 Baris Pertama:\n")
-print(head(df_raw, 5))
+# Use one complete-case sample for screening, PCA and original-scale profiles.
+whr <- read_whr(file.choose())
+negara_bersih <- whr$Country
+df_screen <- whr[, setdiff(names(whr), "Country"), drop = FALSE]
+cat("\nJumlah negara setelah hapus NA:", nrow(df_screen), "\n")
+kmo_awal <- psych::KMO(cor(df_screen))
+cat("\nKMO awal (6 indikator):", kmo_awal$MSA, "\nMSA per indikator:\n")
+print(kmo_awal$MSAi)
 
-# Check actual column names after reading into R (spaces may become dots)
-cat("\n=== NAMA KOLOM AKTUAL ===\n")
-print(colnames(df_raw))
-
-# Store country names as row labels
-# Column 3 = Country name
-negara <- df_raw[[3]]
-
-# Select 6 numeric variables by column position (4 to 9)
-# Safer than string names if spaces/characters are altered on import
-df_analisis <- df_raw[, 4:9]
-
-# Standardize column names for downstream analysis
-colnames(df_analisis) <- c(
-  "Log_GDP",
-  "Social_support",
-  "Healthy_life_exp",
-  "Freedom",
-  "Generosity",
-  "Corruption"
-)
-
-# Check and remove rows with NA values (2 countries have NA on 2 variables)
-cat("\n=== CEK MISSING VALUES ===\n")
-print(colSums(is.na(df_analisis)))
-
-# Keep indices of complete rows (no NA)
-baris_lengkap <- complete.cases(df_analisis)
-df_bersih    <- df_analisis[baris_lengkap, ]       # Complete data without NA (145 countries)
-df_bersih$Generosity<-NULL
-df_bersih
-negara_bersih <- negara[baris_lengkap]             # Matching country labels
-
-cat(paste("\nJumlah negara setelah hapus NA:", nrow(df_bersih), "\n"))
+# Reproduce the published selection. Generosity stays in the cluster profiles.
+df_bersih <- df_screen[, setdiff(names(df_screen), "Generosity"), drop = FALSE]
 
 # -----------------------------------------------------------------------------
 # 1.2 Data Standardization
@@ -95,7 +96,7 @@ library(corrplot)   # Correlation matrix visualization via corrplot()
 # use="complete.obs" automatically ignores rows with NA
 korelasi <- cor(df_bersih, use = "complete.obs")
 
-# Rename rows and columns to X1-X6 to match the report
+# Rename rows and columns to X1-X5 in PCA input order
 nama_xi_label <- paste0("X", 1:ncol(df_bersih))
 rownames(korelasi) <- nama_xi_label
 colnames(korelasi) <- nama_xi_label
@@ -128,9 +129,10 @@ corrplot(
 # KMO > 0.6 = acceptable for PCA; > 0.8 = very good
 
 cat("\n=== UJI KMO (Kaiser-Meyer-Olkin) ===\n")
-kmo_hasil <- KMO(df_scaled)
-print(kmo_hasil)
-cat(paste("Nilai KMO Keseluruhan:", round(kmo_hasil$MSA, 3), "\n"))
+kmo_hasil <- psych::KMO(cor(df_scaled))
+cat("KMO setelah eliminasi (5 indikator):", kmo_hasil$MSA, "\nMSA per indikator:\n")
+print(kmo_hasil$MSAi)
+
 
 if (kmo_hasil$MSA >= 0.8) {
   cat("Interpretasi: KMO sangat baik (>= 0.8) → data sangat layak untuk PCA\n")
@@ -208,7 +210,7 @@ maha_dist <- mahalanobis(
 batas_kritis <- qchisq(0.999, df = ncol(df_scaled))
 outlier_idx  <- which(maha_dist > batas_kritis)
 
-cat(paste("Batas kritis chi-square (p=0.001, df=6):", round(batas_kritis, 3), "\n"))
+cat(sprintf("Batas kritis chi-square (p=0.001, df=%d): %.3f\n", ncol(df_scaled), batas_kritis))
 cat(paste("Jumlah outlier terdeteksi:", length(outlier_idx), "\n"))
 
 if (length(outlier_idx) > 0) {
@@ -234,8 +236,8 @@ p_maha <- ggplot(df_maha, aes(x = Index, y = Jarak, color = Outlier, label = ife
   scale_color_manual(values = c("FALSE" = "steelblue", "TRUE" = "red"),
                      labels = c("Normal", "Outlier")) +
   labs(
-    title    = "Deteksi Outlier: Jarak Mahalanobis (145 Negara)",
-    subtitle = "Garis merah putus-putus = batas kritis chi² (p=0.001, df=6)",
+    title    = sprintf("Deteksi Outlier: Jarak Mahalanobis (%d negara)", nrow(df_bersih)),
+    subtitle = sprintf("Garis merah putus-putus = batas kritis chi² (p=0.001, df=%d)", ncol(df_scaled)),
     x        = "Indeks Observasi",
     y        = "Jarak Mahalanobis",
     color    = "Status"
@@ -254,7 +256,7 @@ cat("\n=== ANALISIS PCA ===\n")
 # Run PCA using FactoMineR
 # scale.unit=FALSE because the data are already standardized
 # graph=FALSE to control plots manually
-pca_hasil <- PCA(df_scaled, scale.unit = FALSE, ncp = 6, graph = FALSE)
+pca_hasil <- PCA(df_scaled, scale.unit = FALSE, ncp = ncol(df_scaled), graph = FALSE)
 
 # -----------------------------------------------------------------------------
 # 3.1 Eigenvalues and Cumulative Proportion Table
@@ -269,20 +271,16 @@ print(round(eigen_tabel, 3))
 # Determine optimal number of PCs by criteria (for K-Means and clustering scores)
 n_pc_eigen <- sum(eigen_tabel[, "Eigenvalue"] > 1)    # Kaiser criterion
 n_pc_cum   <- which(eigen_tabel[, "Cumulative (%)"] >= 70)[1]  # 70% variance
-n_pc       <- max(n_pc_eigen, n_pc_cum)                # Used for K-Means
-
-# n_pc_total = all PCs (shown in final model and loading table)
-n_pc_total <- ncol(df_scaled)                          # = all PCs
-
-cat(paste("\nJumlah PC dengan Eigenvalue > 1 :", n_pc_eigen))
-cat(paste("\nJumlah PC untuk Cumulative > 70%:", n_pc_cum))
-cat(paste("\nKeputusan K-Means : Gunakan", n_pc, "PC pertama\n"))
-cat(paste("Model Akhir PCA   : Tampilkan semua", n_pc_total, "PC\n"))
-
-# Variance explained by the PCs selected for K-Means
-var_explained <- eigen_tabel[n_pc, "Cumulative (%)"]
-cat(paste("Total variansi (PC signifikan):", round(var_explained, 1), "%\n"))
-cat(paste("Total variansi (semua PC)     : 100.0 %\n"))
+n_pc <- max(n_pc_eigen, n_pc_cum)
+n_pc_total <- ncol(df_scaled)
+# Keep at least three coordinates for the reported three-axis interpretation.
+n_pc_kmeans <- max(n_pc, 3L)
+var_explained <- eigen_tabel[n_pc_kmeans, "Cumulative (%)"]
+cat("Jumlah PC dengan eigenvalue > 1:", n_pc_eigen, "\n")
+cat("Jumlah PC untuk mencapai minimal 70%:", n_pc_cum, "\n")
+pc_summary <- sprintf("Rekomendasi: %d PC. K-Means memakai %d PC (minimum 3), variansi kumulatif %.3f%%.",
+                      n_pc, n_pc_kmeans, var_explained)
+cat(pc_summary, "\n")
 
 # -----------------------------------------------------------------------------
 # 3.2 Scree Plot
@@ -291,14 +289,14 @@ cat(paste("Total variansi (semua PC)     : 100.0 %\n"))
 p_scree <- fviz_eig(
   pca_hasil,
   addlabels  = TRUE,          # Add percentage labels above bars
-  ylim       = c(0, 60),
+  ylim       = c(0, 100),
   barfill    = "steelblue",
   barcolor   = "steelblue",
   linecolor  = "darkred"
 ) +
   labs(
     title    = "Scree Plot – PCA World Happiness Report 2025",
-    subtitle = paste("Garis merah = batas Eigenvalue=1 | PC dipilih:", n_pc),
+    subtitle = pc_summary,
     x        = "Principal Component",
     y        = "Persentase Variansi (%)"
   ) +
@@ -354,14 +352,11 @@ print(p_biplot)
 # -----------------------------------------------------------------------------
 
 # Extract PC scores (coordinates) from PCA output
-# Keep at least 3 PCs so score table and K-Means use PC1, PC2, PC3
-n_pc_kmeans <- max(n_pc, 3)                                    # Minimum 3 PCs
-n_pc_kmeans
-pc_scores   <- as.data.frame(pca_hasil$ind$coord[, 1:n_pc_kmeans])
+pc_scores   <- as.data.frame(pca_hasil$ind$coord[, seq_len(n_pc_kmeans)])
 pc_scores
 
 # Assign descriptive column and row names
-colnames(pc_scores) <- paste0("PC", 1:n_pc_kmeans)
+colnames(pc_scores) <- paste0("PC", seq_len(n_pc_kmeans))
 rownames(pc_scores) <- negara_bersih
 
 cat("\n=== SKOR PCA (5 NEGARA PERTAMA) ===\n")
@@ -400,7 +395,7 @@ format_persamaan_pc <- function(pc_idx, loading_mat, var_names, threshold = 0.1)
   paste(bagian, collapse = " ")                         # Join into a single string
 }
 
-# Short variable names for equations (X1-X6 in column order)
+# Short variable names for equations (X1-X5 in column order)
 nama_xi <- paste0("X", 1:ncol(df_scaled))
 
 cat("\n--- PERSAMAAN MODEL AKHIR PCA (SEMUA PC) ---\n")
@@ -443,7 +438,7 @@ p_loading_heat <- ggplot(loading_df, aes(x = PC, y = Variabel, fill = Loading)) 
   scale_color_manual(values = c("FALSE" = "gray50", "TRUE" = "black"), guide = "none") +
   labs(
     title    = paste0("Heatmap Loading PCA – Semua ", n_pc_total, " PC"),
-    subtitle = paste0("Nilai = bobot variabel | PC1–PC", n_pc, " dipakai untuk K-Means"),
+    subtitle = paste0("Nilai = bobot variabel | PC1–PC", n_pc_kmeans, " dipakai untuk K-Means"),
     x        = "Principal Component",
     y        = "Variabel"
   ) +
@@ -546,7 +541,8 @@ pc_scores$Cluster <- as.factor(kmeans_hasil$cluster)
 
 p_cluster <- fviz_cluster(
   kmeans_hasil,
-  data           = pc_scores[, -ncol(pc_scores)],   # Exclude Cluster column
+  data           = pc_scores[, c("PC1", "PC2")],  # Plot the original axes, without a second PCA
+  stand          = FALSE,
   geom           = "point",
   ellipse.type   = "convex",      # Convex hull per cluster
   palette        = "jco",
@@ -582,7 +578,7 @@ print(p_sil_final)
 cat("\n=== PROFILING KLUSTER – RATA-RATA VARIABEL ASLI ===\n")
 
 # Combine original (unstandardized) data with cluster labels
-df_profil <- df_bersih
+df_profil <- df_screen
 df_profil$Cluster <- as.factor(kmeans_hasil$cluster)
 df_profil$Negara  <- negara_bersih
 
@@ -689,15 +685,12 @@ cat("\n")
 cat("=============================================================\n")
 cat("                    RINGKASAN ANALISIS\n")
 cat("=============================================================\n")
-cat(paste("Data          : World Happiness Report 2025 (WHR 2026)\n"))
+cat(paste("Data          : World Happiness Report 2025\n"))
 cat(paste("Jumlah negara :", nrow(df_bersih), "\n"))
-cat(paste("Variabel      : 6 indikator kebahagiaan\n"))
-cat(paste("\nUji KMO       : MSA =", round(kmo_hasil$MSA, 3),
-          ifelse(kmo_hasil$MSA >= 0.6, "→ Layak PCA ✓", "→ Perlu evaluasi\n")))
-cat(paste("Bartlett Test : p =", format(bartlett_hasil$p.value, scientific=TRUE),
-          "→ Korelasi signifikan ✓\n"))
-cat(paste("\nPCA           : Dipilih", n_pc, "PC, menjelaskan",
-          round(var_explained, 1), "% variansi\n"))
+cat(paste("Variabel      : 6 indikator untuk skrining dan profil, 5 indikator untuk PCA\n"))
+cat(sprintf("\nKMO awal %.3f, KMO setelah eliminasi %.3f\n", kmo_awal$MSA, kmo_hasil$MSA))
+cat("Uji Bartlett, p =", format(bartlett_hasil$p.value, scientific = TRUE), "\n")
+cat("\nPCA           :", pc_summary, "\n")
 cat(paste("K-Means       : k optimal =", k_optimal, "kluster\n"))
 cat(paste("\nSilhouette avg:", round(max(sil_avg), 3), "(mendekati 1 = kluster baik)\n"))
 cat("=============================================================\n")

@@ -86,6 +86,7 @@ To test the full script without the original data, run `Rscript tests/check_anal
 | [`Paper.pdf`](Paper.pdf) | Written report (PDF, Indonesian) |
 | [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) | End-to-end R script |
 | [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history |
+| [`LICENSE`](LICENSE) | MIT License for the code |
 
 ## Data source
 
@@ -98,3 +99,7 @@ The raw data belong to the publisher; check the World Happiness Report terms of 
 - Cross-sectional 2025 snapshot only, so year-to-year changes are not analysed.
 - Compares PCA + K-Means only; alternative clustering methods such as hierarchical clustering or DBSCAN are not tested.
 - An average silhouette width of 0.386 indicates moderate separation, so boundaries between the two clusters are not sharp.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). Data, images, and libraries from other sources keep their own licenses and terms.

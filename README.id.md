@@ -86,6 +86,7 @@ Untuk menguji seluruh skrip tanpa data asli, jalankan `Rscript tests/check_analy
 | [`Paper.pdf`](Paper.pdf) | Laporan tertulis (PDF, bahasa Indonesia) |
 | [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) | Skrip R analisis lengkap |
 | [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
+| [`LICENSE`](LICENSE) | Lisensi MIT untuk kode |
 
 ## Sumber data
 
@@ -98,3 +99,7 @@ Data asli milik penerbitnya; cek ketentuan penggunaan di situs World Happiness R
 - Data berupa cuplikan satu titik waktu (2025), sehingga perubahan antartahun tidak dianalisis.
 - Hanya memakai PCA dan K-Means; metode lain seperti hierarchical clustering atau DBSCAN tidak dibandingkan.
 - Nilai rata-rata silhouette 0,386 tergolong sedang, sehingga batas antara kedua klaster tidak terlalu tajam.
+
+## Lisensi
+
+Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

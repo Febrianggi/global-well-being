@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-12: Memisahkan penyaringan indikator dan melaporkan PC yang digunakan](#2026-12-12-memisahkan-penyaringan-indikator-dan-melaporkan-pc-yang-digunakan)
+- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [`05329b3` (2026-12-12): Memisahkan penyaringan indikator dan melaporkan PC yang digunakan](#05329b3-2026-12-12-memisahkan-penyaringan-indikator-dan-melaporkan-pc-yang-digunakan)
 - [`0bcf2d1` · 2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#0bcf2d1-2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`09cc0a0` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa dan menautkannya dari README](#09cc0a0-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-dan-menautkannya-dari-readme)
 - [`ab68251` · 2026-11-30 — Menghapus CSS dan kode R tak terpakai, menerjemahkan komentar R, memperbaiki jumlah slide](#ab68251-2026-11-30-menghapus-css-dan-kode-r-tak-terpakai-menerjemahkan-komentar-r-memperbaiki-jumlah-slide)
@@ -22,7 +23,19 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`d357c48` · 2026-11-06 — Mengunggah draf README_EN.md berbahasa Inggris](#d357c48-2026-11-06-mengunggah-draf-readme_enmd-berbahasa-inggris)
 - [`5cc6012` · 2026-11-06 — Unggahan awal skrip R PCA dan K-Means, makalah, slide, dan README](#5cc6012-2026-11-06-unggahan-awal-skrip-r-pca-dan-k-means-makalah-slide-dan-readme)
 
-## 2026-12-12: Memisahkan penyaringan indikator dan melaporkan PC yang digunakan
+## 2026-12-14: Menambahkan Lisensi MIT
+
+Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
+
+### Berkas berubah (5)
+
+- `A` `LICENSE` — Teks Lisensi MIT beserta pemegang hak cipta
+- `M` `README.md` — Menambahkan bagian License dan mencantumkan `LICENSE` di struktur repositori
+- `M` `README.id.md` — Perubahan yang sama dalam bahasa Indonesia
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Perubahan yang sama dalam bahasa Indonesia
+
+## `05329b3` (2026-12-12): Memisahkan penyaringan indikator dan melaporkan PC yang digunakan
 
 Analisis kini memilih indikator berdasarkan nama dan mempertahankan keenamnya untuk penyaringan serta profil. PCA lima indikator dan ringkasan klaster memakai baris lengkap yang sama.
 

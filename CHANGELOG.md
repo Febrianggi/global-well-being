@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-12: Separate indicator screening from PCA and report the PCs used](#2026-12-12-separate-indicator-screening-from-pca-and-report-the-pcs-used)
+- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [`05329b3` (2026-12-12): Separate indicator screening from PCA and report the PCs used](#05329b3-2026-12-12-separate-indicator-screening-from-pca-and-report-the-pcs-used)
 - [`0bcf2d1` · 2026-12-07 — Overhaul changelogs with Table of Contents and annotated file lists](#0bcf2d1-2026-12-07-overhaul-changelogs-with-table-of-contents-and-annotated-file-lists)
 - [`09cc0a0` · 2026-12-06 — Add bilingual changelogs and link from READMEs](#09cc0a0-2026-12-06-add-bilingual-changelogs-and-link-from-readmes)
 - [`ab68251` · 2026-11-30 — Remove dead CSS and R code, translate R comments, fix slide count](#ab68251-2026-11-30-remove-dead-css-and-r-code-translate-r-comments-fix-slide-count)
@@ -22,7 +23,19 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`d357c48` · 2026-11-06 — Upload English README_EN.md draft](#d357c48-2026-11-06-upload-english-readme_enmd-draft)
 - [`5cc6012` · 2026-11-06 — Initial upload of PCA and K-Means R script, paper, slides, and README](#5cc6012-2026-11-06-initial-upload-of-pca-and-k-means-r-script-paper-slides-and-readme)
 
-## 2026-12-12: Separate indicator screening from PCA and report the PCs used
+## 2026-12-14: Add MIT License
+
+Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
+
+### Changed files (5)
+
+- `A` `LICENSE` — MIT License text with the copyright holders
+- `M` `README.md` — Added the License section and listed `LICENSE` in the repository structure
+- `M` `README.id.md` — Same changes in Indonesian
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Same changes in Indonesian
+
+## `05329b3` (2026-12-12): Separate indicator screening from PCA and report the PCs used
 
 The analysis now selects indicators by header and keeps all six for screening and profiles. The five-variable PCA and the cluster summary share the same complete cases and component counts.
 

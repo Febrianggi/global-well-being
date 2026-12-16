@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [`dad60e0` (2026-12-14): Menambahkan Lisensi MIT](#dad60e0-2026-12-14-menambahkan-lisensi-mit)
 - [`05329b3` (2026-12-12): Memisahkan penyaringan indikator dan melaporkan PC yang digunakan](#05329b3-2026-12-12-memisahkan-penyaringan-indikator-dan-melaporkan-pc-yang-digunakan)
 - [`0bcf2d1` · 2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#0bcf2d1-2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`09cc0a0` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa dan menautkannya dari README](#09cc0a0-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-dan-menautkannya-dari-readme)
@@ -23,7 +24,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`d357c48` · 2026-11-06 — Mengunggah draf README_EN.md berbahasa Inggris](#d357c48-2026-11-06-mengunggah-draf-readme_enmd-berbahasa-inggris)
 - [`5cc6012` · 2026-11-06 — Unggahan awal skrip R PCA dan K-Means, makalah, slide, dan README](#5cc6012-2026-11-06-unggahan-awal-skrip-r-pca-dan-k-means-makalah-slide-dan-readme)
 
-## 2026-12-14: Menambahkan Lisensi MIT
+## 2026-12-16: Merapikan lokasi berkas
+
+Memindahkan dokumentasi dan PDF (`README.id.md`, catatan perubahan, `Paper.pdf`, `Slide.pdf`) ke `docs/` serta `PCA & CLUSTER.R` ke `analysis/`, sambil memperbarui tautan di `index.html`, `tests/check_analysis.R`, dan README.
+
+<details><summary>Berkas berubah (11)</summary>
+
+- `M` `README.md` — Memperbarui tautan relatif dan struktur repositori
+- `R` `PCA & CLUSTER.R` -> `analysis/PCA & CLUSTER.R` — Dipindahkan dari `PCA & CLUSTER.R` ke `analysis/PCA & CLUSTER.R`
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Dipindahkan dari `CHANGELOG.id.md` ke `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Dipindahkan dari `CHANGELOG.md` ke `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `Paper.pdf` -> `docs/Paper.pdf` — Dipindahkan dari `Paper.pdf` ke `docs/Paper.pdf`
+- `R` `README.id.md` -> `docs/README.id.md` — Dipindahkan dari `README.id.md` ke `docs/README.id.md`
+- `R` `Slide.pdf` -> `docs/Slide.pdf` — Dipindahkan dari `Slide.pdf` ke `docs/Slide.pdf`
+- `M` `index.html` — Memperbarui jalur aset/dokumen agar mengikuti lokasi baru
+- `M` `tests/check_analysis.R` — Menyesuaikan jalur pembacaan berkas terhadap lokasi baru
+
+</details>
+
+---
+
+## `dad60e0` (2026-12-14): Menambahkan Lisensi MIT
 
 Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
 

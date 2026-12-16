@@ -1,11 +1,11 @@
 # Global Well-Being Analysis with PCA and K-Means Clustering
 
-**English** · [Bahasa Indonesia](README.id.md)
+**English** · [Bahasa Indonesia](docs/README.id.md)
 
 A multivariate analysis in R that reduces and clusters 145 countries on well-being indicators from the 2025 World Happiness Report (147 initial countries, 2 dropped for missing values). The repository includes an interactive browser slide deck, the full report PDF, and the reproducible R script.
 
 - **Online slides:** https://febrianggi.github.io/global-well-being/
-- **Downloads:** [`Slide.pdf`](Slide.pdf) · [`Paper.pdf`](Paper.pdf)
+- **Downloads:** [`docs/Slide.pdf`](docs/Slide.pdf) · [`docs/Paper.pdf`](docs/Paper.pdf)
 
 ## Key findings
 
@@ -24,7 +24,7 @@ Open https://febrianggi.github.io/global-well-being/ (served from [`index.html`]
 
 - Use the on-screen arrows (`‹` / `›`) or keyboard arrow keys to move slide by slide.
 - Click **All slides** to open the thumbnail grid and jump directly to a specific chart (KMO/Bartlett checks, scree plot, biplot, Elbow/Silhouette selection, or cluster map/profiles).
-- Click **Full screen** for presentation view, or use the header links to download [`Slide.pdf`](Slide.pdf) and [`Paper.pdf`](Paper.pdf).
+- Click **Full screen** for presentation view, or use the header links to download [`docs/Slide.pdf`](docs/Slide.pdf) and [`docs/Paper.pdf`](docs/Paper.pdf).
 
 **Language note:** The slide deck, full paper, and R script console/plot output are written in Indonesian (internal code comments are in English), while variable names and statistical terms (`well-being`, `clustering`, `eigenvalue`) stay in English.
 
@@ -32,7 +32,7 @@ Open https://febrianggi.github.io/global-well-being/ (served from [`index.html`]
 
 The analysis starts with six variables from the World Happiness Report (`Log GDP per capita`, `Social support`, `Healthy life expectancy`, `Freedom to make life choices`, `Generosity`, and `Perceptions of corruption`) and runs on the five retained variables after dropping `Generosity`.
 
-[`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) executes five steps end to end:
+[`analysis/PCA & CLUSTER.R`](analysis/PCA%20&%20CLUSTER.R) executes five steps end to end:
 
 1. **Data preparation.** Keep the same complete rows across all six indicators for screening and profiling (147 to 145 countries in the study).
 2. **Screening.** Report overall KMO and each MSA before and after removing `Generosity`. Standardize the remaining five indicators for Bartlett’s test, outlier checks and PCA.
@@ -72,7 +72,7 @@ Download the 2025 data from https://data.worldhappiness.report. The raw data are
 | Long names also accepted | `Log GDP per capita`, `Healthy life expectancy at birth`, `Freedom to make life choices` |
 | Optional | `Year` must be 2025 when supplied. `Rank` is ignored. |
 
-Run [PCA & CLUSTER.R](PCA%20&%20CLUSTER.R) in a clean RStudio session. Choose the CSV when prompted. Check the reported 67/78 split against the original data using seed 42.
+Run [PCA & CLUSTER.R](analysis/PCA%20&%20CLUSTER.R) in a clean RStudio session. Choose the CSV when prompted. Check the reported 67/78 split against the original data using seed 42.
 
 To test the full script without the original data, run `Rscript tests/check_analysis.R` from the project root. The synthetic example checks a two-PC recommendation against three PCs used. It does not validate the published estimates.
 
@@ -82,10 +82,10 @@ To test the full script without the original data, run `Rscript tests/check_anal
 |---|---|
 | [`index.html`](index.html) | Browser slide viewer |
 | `slides/` | 24 WebP presentation slides |
-| [`Slide.pdf`](Slide.pdf) | Full presentation deck (PDF, Indonesian) |
-| [`Paper.pdf`](Paper.pdf) | Written report (PDF, Indonesian) |
-| [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) | End-to-end R script |
-| [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) | Commit-by-commit change history |
+| [`docs/Slide.pdf`](docs/Slide.pdf) | Full presentation deck (PDF, Indonesian) |
+| [`docs/Paper.pdf`](docs/Paper.pdf) | Written report (PDF, Indonesian) |
+| [`analysis/PCA & CLUSTER.R`](analysis/PCA%20&%20CLUSTER.R) | End-to-end R script |
+| [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) | Commit-by-commit change history |
 | [`LICENSE`](LICENSE) | MIT License for the code |
 
 ## Data source

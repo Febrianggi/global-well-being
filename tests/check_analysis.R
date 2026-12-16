@@ -22,7 +22,7 @@ check_analysis <- function() {
   file.choose <- function() csv
   pdf(NULL)
   on.exit(dev.off(), add = TRUE)
-  output <- capture.output(source("PCA & CLUSTER.R", encoding = "UTF-8", local = TRUE))
+  output <- capture.output(source("analysis/PCA & CLUSTER.R", encoding = "UTF-8", local = TRUE))
 
   by_cluster <- tapply(df_screen$Generosity, kmeans_hasil$cluster, mean)
   stopifnot(nrow(df_screen) == 86L, sum(profil_tabel$Jumlah_Negara) == 86L,

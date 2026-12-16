@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [`dad60e0` (2026-12-14): Add MIT License](#dad60e0-2026-12-14-add-mit-license)
 - [`05329b3` (2026-12-12): Separate indicator screening from PCA and report the PCs used](#05329b3-2026-12-12-separate-indicator-screening-from-pca-and-report-the-pcs-used)
 - [`0bcf2d1` · 2026-12-07 — Overhaul changelogs with Table of Contents and annotated file lists](#0bcf2d1-2026-12-07-overhaul-changelogs-with-table-of-contents-and-annotated-file-lists)
 - [`09cc0a0` · 2026-12-06 — Add bilingual changelogs and link from READMEs](#09cc0a0-2026-12-06-add-bilingual-changelogs-and-link-from-readmes)
@@ -23,7 +24,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`d357c48` · 2026-11-06 — Upload English README_EN.md draft](#d357c48-2026-11-06-upload-english-readme_enmd-draft)
 - [`5cc6012` · 2026-11-06 — Initial upload of PCA and K-Means R script, paper, slides, and README](#5cc6012-2026-11-06-initial-upload-of-pca-and-k-means-r-script-paper-slides-and-readme)
 
-## 2026-12-14: Add MIT License
+## 2026-12-16: Manage files location
+
+Moved documentation and PDFs (`README.id.md`, changelogs, `Paper.pdf`, `Slide.pdf`) into `docs/` and `PCA & CLUSTER.R` into `analysis/`, updating links in `index.html`, `tests/check_analysis.R`, and READMEs.
+
+<details><summary>Changed files (11)</summary>
+
+- `M` `README.md` — Updated relative links and repository structure
+- `R` `PCA & CLUSTER.R` -> `analysis/PCA & CLUSTER.R` — Moved from `PCA & CLUSTER.R` to `analysis/PCA & CLUSTER.R`
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Moved from `CHANGELOG.id.md` to `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Moved from `CHANGELOG.md` to `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `Paper.pdf` -> `docs/Paper.pdf` — Moved from `Paper.pdf` to `docs/Paper.pdf`
+- `R` `README.id.md` -> `docs/README.id.md` — Moved from `README.id.md` to `docs/README.id.md`
+- `R` `Slide.pdf` -> `docs/Slide.pdf` — Moved from `Slide.pdf` to `docs/Slide.pdf`
+- `M` `index.html` — Updated asset and document paths to match the new locations
+- `M` `tests/check_analysis.R` — Adjusted file path resolution for the new locations
+
+</details>
+
+---
+
+## `dad60e0` (2026-12-14): Add MIT License
 
 Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
 

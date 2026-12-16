@@ -1,11 +1,11 @@
 # Analisis Well-Being Global dengan PCA dan K-Means Clustering
 
-[English](README.md) · **Bahasa Indonesia**
+[English](../README.md) · **Bahasa Indonesia**
 
 Analisis multivariat dengan R yang mereduksi dimensi dan mengelompokkan 145 negara berdasarkan indikator kesejahteraan dari World Happiness Report 2025 (dari 147 negara awal, 2 negara dengan nilai hilang dibuang). Repositori ini memuat presentasi slide interaktif di browser, laporan PDF lengkap, dan skrip R untuk reproduksi.
 
 - **Slide online:** https://febrianggi.github.io/global-well-being/
-- **Unduhan:** [`Slide.pdf`](Slide.pdf) · [`Paper.pdf`](Paper.pdf)
+- **Unduhan:** [`docs/Slide.pdf`](Slide.pdf) · [`docs/Paper.pdf`](Paper.pdf)
 
 ## Temuan utama
 
@@ -20,11 +20,11 @@ Analisis multivariat dengan R yang mereduksi dimensi dan mengelompokkan 145 nega
 
 ## Cara membaca slide online dan laporan
 
-Buka https://febrianggi.github.io/global-well-being/ (berasal dari [`index.html`](index.html)) untuk menelusuri seluruh **24 slide** (`slides/01.webp` sampai `slides/24.webp`) langsung di browser:
+Buka https://febrianggi.github.io/global-well-being/ (berasal dari [`index.html`](../index.html)) untuk menelusuri seluruh **24 slide** (`slides/01.webp` sampai `slides/24.webp`) langsung di browser:
 
 - Gunakan panah di layar (`‹` / `›`) atau tombol panah di keyboard untuk berpindah slide.
 - Klik **All slides** untuk membuka tampilan kisi thumbnail dan melompat langsung ke grafik tertentu (uji KMO/Bartlett, scree plot, biplot, pemilihan Elbow/Silhouette, atau profil klaster).
-- Klik **Full screen** untuk mode layar penuh, atau gunakan tautan di header untuk mengunduh [`Slide.pdf`](Slide.pdf) dan [`Paper.pdf`](Paper.pdf).
+- Klik **Full screen** untuk mode layar penuh, atau gunakan tautan di header untuk mengunduh [`docs/Slide.pdf`](Slide.pdf) dan [`docs/Paper.pdf`](Paper.pdf).
 
 **Catatan bahasa:** Slide presentasi, paper, serta keluaran konsol dan grafik di skrip R ditulis dalam bahasa Indonesia (komentar kode internal ditulis dalam bahasa Inggris), sedangkan nama variabel dan istilah statistik (`well-being`, `clustering`, `eigenvalue`) tetap memakai istilah Inggris.
 
@@ -32,7 +32,7 @@ Buka https://febrianggi.github.io/global-well-being/ (berasal dari [`index.html`
 
 Analisis diawali enam variabel World Happiness Report (`Log GDP per capita`, `Social support`, `Healthy life expectancy`, `Freedom to make life choices`, `Generosity`, dan `Perceptions of corruption`) lalu dilanjutkan dengan lima variabel setelah `Generosity` dikeluarkan.
 
-[`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) menjalankan lima tahap dari awal hingga profil klaster:
+[`analysis/PCA & CLUSTER.R`](../analysis/PCA%20&%20CLUSTER.R) menjalankan lima tahap dari awal hingga profil klaster:
 
 1. **Penyiapan data.** Gunakan baris yang lengkap pada keenam indikator untuk penyaringan dan profil (147 menjadi 145 negara dalam penelitian).
 2. **Penyaringan.** Tampilkan KMO keseluruhan dan MSA tiap indikator sebelum dan sesudah mengeluarkan `Generosity`. Standardisasi lima indikator tersisa untuk uji Bartlett, pemeriksaan pencilan, dan PCA.
@@ -72,7 +72,7 @@ Unduh data tahun 2025 dari https://data.worldhappiness.report. Data mentah tidak
 | Nama panjang yang juga diterima | `Log GDP per capita`, `Healthy life expectancy at birth`, `Freedom to make life choices` |
 | Opsional | Jika ada, `Year` harus bernilai 2025. Kolom `Rank` diabaikan. |
 
-Jalankan [PCA & CLUSTER.R](PCA%20&%20CLUSTER.R) di sesi RStudio baru. Pilih CSV saat diminta. Periksa pembagian 67/78 yang dilaporkan menggunakan data asli dan seed 42.
+Jalankan [PCA & CLUSTER.R](../analysis/PCA%20&%20CLUSTER.R) di sesi RStudio baru. Pilih CSV saat diminta. Periksa pembagian 67/78 yang dilaporkan menggunakan data asli dan seed 42.
 
 Untuk menguji seluruh skrip tanpa data asli, jalankan `Rscript tests/check_analysis.R` dari akar proyek. Contoh sintetis menguji rekomendasi dua PC dengan tiga PC yang dipakai. Pengujian ini tidak memvalidasi angka penelitian.
 
@@ -80,13 +80,13 @@ Untuk menguji seluruh skrip tanpa data asli, jalankan `Rscript tests/check_analy
 
 | Lokasi | Isi |
 |---|---|
-| [`index.html`](index.html) | Penampil slide di browser |
+| [`index.html`](../index.html) | Penampil slide di browser |
 | `slides/` | 24 gambar slide presentasi (WebP) |
-| [`Slide.pdf`](Slide.pdf) | Berkas presentasi lengkap (PDF, bahasa Indonesia) |
-| [`Paper.pdf`](Paper.pdf) | Laporan tertulis (PDF, bahasa Indonesia) |
-| [`PCA & CLUSTER.R`](PCA%20&%20CLUSTER.R) | Skrip R analisis lengkap |
-| [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
-| [`LICENSE`](LICENSE) | Lisensi MIT untuk kode |
+| [`docs/Slide.pdf`](Slide.pdf) | Berkas presentasi lengkap (PDF, bahasa Indonesia) |
+| [`docs/Paper.pdf`](Paper.pdf) | Laporan tertulis (PDF, bahasa Indonesia) |
+| [`analysis/PCA & CLUSTER.R`](../analysis/PCA%20&%20CLUSTER.R) | Skrip R analisis lengkap |
+| [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
+| [`LICENSE`](../LICENSE) | Lisensi MIT untuk kode |
 
 ## Sumber data
 
@@ -102,4 +102,4 @@ Data asli milik penerbitnya; cek ketentuan penggunaan di situs World Happiness R
 
 ## Lisensi
 
-Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
+Kode di repositori ini dirilis dengan [Lisensi MIT](../LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

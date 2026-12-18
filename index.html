@@ -206,7 +206,7 @@ function go(i,push){
   document.querySelectorAll('.th').forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-current',k===i?'true':'false')});
   document.title='Slide '+(i+1)+' · '+S[i].t;
   const h='#'+(i+1);if(location.hash!==h)history[push?'pushState':'replaceState'](null,'',h);
-  if(push && !navigator.connection?.saveData)pre(i+1)}
+  if(push)prepareNext()}
 function prepareNext(){
   if(!navigator.connection?.saveData && !/2g/.test(navigator.connection?.effectiveType||''))pre(cur+1);
 }

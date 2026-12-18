@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-18: Perbaiki transkrip dan label navigasi seluler](#2026-12-18-perbaiki-transkrip-dan-label-navigasi-seluler)
+- [2026-12-18: Sesuaikan pramuat slide dengan kondisi koneksi](#2026-12-18-sesuaikan-pramuat-slide-dengan-kondisi-koneksi)
+- [`9a71978` (2026-12-18): Perbaiki transkrip dan label navigasi seluler](#9a71978-2026-12-18-perbaiki-transkrip-dan-label-navigasi-seluler)
 - [`6d5b29b` (2026-12-16): Merapikan lokasi berkas](#6d5b29b-2026-12-16-merapikan-lokasi-berkas)
 - [`dad60e0` (2026-12-14): Menambahkan Lisensi MIT](#dad60e0-2026-12-14-menambahkan-lisensi-mit)
 - [`05329b3` (2026-12-12): Memisahkan penyaringan indikator dan melaporkan PC yang digunakan](#05329b3-2026-12-12-memisahkan-penyaringan-indikator-dan-melaporkan-pc-yang-digunakan)
@@ -25,7 +26,17 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`d357c48` · 2026-11-06 — Mengunggah draf README_EN.md berbahasa Inggris](#d357c48-2026-11-06-mengunggah-draf-readme_enmd-berbahasa-inggris)
 - [`5cc6012` · 2026-11-06 — Unggahan awal skrip R PCA dan K-Means, makalah, slide, dan README](#5cc6012-2026-11-06-unggahan-awal-skrip-r-pca-dan-k-means-makalah-slide-dan-readme)
 
-## 2026-12-18: Perbaiki transkrip dan label navigasi seluler
+## 2026-12-18: Sesuaikan pramuat slide dengan kondisi koneksi
+
+Gunakan pemeriksaan penghemat data dan koneksi 2G yang sama saat memilih slide dari kisi dan saat mengarahkan fokus ke tombol navigasi.
+
+### Berkas berubah (3)
+
+- `M` `index.html` — Gunakan fungsi pramuat yang sama saat memilih slide dari kisi.
+- `M` `docs/CHANGELOG.md` — Catat perubahan ini dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan ini dan tautkan commit sebelumnya.
+
+## `9a71978` (2026-12-18): Perbaiki transkrip dan label navigasi seluler
 
 Penampil kini mencantumkan negara yang terlihat pada slide 21. Tombol seluler mempertahankan nama aksesibel saat label disembunyikan.
 

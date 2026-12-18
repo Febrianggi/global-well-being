@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-18: Improve slide transcripts and mobile navigation labels](#2026-12-18-improve-slide-transcripts-and-mobile-navigation-labels)
+- [2026-12-18: Respect connection preferences when preloading slides](#2026-12-18-respect-connection-preferences-when-preloading-slides)
+- [`9a71978` (2026-12-18): Improve slide transcripts and mobile navigation labels](#9a71978-2026-12-18-improve-slide-transcripts-and-mobile-navigation-labels)
 - [`6d5b29b` (2026-12-16): Manage files location](#6d5b29b-2026-12-16-manage-files-location)
 - [`dad60e0` (2026-12-14): Add MIT License](#dad60e0-2026-12-14-add-mit-license)
 - [`05329b3` (2026-12-12): Separate indicator screening from PCA and report the PCs used](#05329b3-2026-12-12-separate-indicator-screening-from-pca-and-report-the-pcs-used)
@@ -25,7 +26,17 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`d357c48` · 2026-11-06 — Upload English README_EN.md draft](#d357c48-2026-11-06-upload-english-readme_enmd-draft)
 - [`5cc6012` · 2026-11-06 — Initial upload of PCA and K-Means R script, paper, slides, and README](#5cc6012-2026-11-06-initial-upload-of-pca-and-k-means-r-script-paper-slides-and-readme)
 
-## 2026-12-18: Improve slide transcripts and mobile navigation labels
+## 2026-12-18: Respect connection preferences when preloading slides
+
+Apply the same data-saving and 2G checks to slide grid navigation and navigation button previews.
+
+### Changed files (3)
+
+- `M` `index.html` — Route the slide grid through the existing preload guard.
+- `M` `docs/CHANGELOG.md` — Record this change and link the previous commit.
+- `M` `docs/CHANGELOG.id.md` — Record this change and link the previous commit.
+
+## `9a71978` (2026-12-18): Improve slide transcripts and mobile navigation labels
 
 The viewer now includes the countries visible on slide 21. Mobile controls retain accessible names when labels are hidden.
 

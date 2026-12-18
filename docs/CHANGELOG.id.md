@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [2026-12-18: Perbaiki transkrip dan label navigasi seluler](#2026-12-18-perbaiki-transkrip-dan-label-navigasi-seluler)
+- [`6d5b29b` (2026-12-16): Merapikan lokasi berkas](#6d5b29b-2026-12-16-merapikan-lokasi-berkas)
 - [`dad60e0` (2026-12-14): Menambahkan Lisensi MIT](#dad60e0-2026-12-14-menambahkan-lisensi-mit)
 - [`05329b3` (2026-12-12): Memisahkan penyaringan indikator dan melaporkan PC yang digunakan](#05329b3-2026-12-12-memisahkan-penyaringan-indikator-dan-melaporkan-pc-yang-digunakan)
 - [`0bcf2d1` · 2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#0bcf2d1-2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
@@ -24,7 +25,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`d357c48` · 2026-11-06 — Mengunggah draf README_EN.md berbahasa Inggris](#d357c48-2026-11-06-mengunggah-draf-readme_enmd-berbahasa-inggris)
 - [`5cc6012` · 2026-11-06 — Unggahan awal skrip R PCA dan K-Means, makalah, slide, dan README](#5cc6012-2026-11-06-unggahan-awal-skrip-r-pca-dan-k-means-makalah-slide-dan-readme)
 
-## 2026-12-16: Merapikan lokasi berkas
+## 2026-12-18: Perbaiki transkrip dan label navigasi seluler
+
+Penampil kini mencantumkan negara yang terlihat pada slide 21. Tombol seluler mempertahankan nama aksesibel saat label disembunyikan.
+
+### Ringkasan perubahan
+
+- **`index.html`** Rapikan hasil ekstraksi teks dan tunggu interaksi navigasi sebelum memuat slide berikutnya.
+
+### Berkas berubah (3)
+
+- `M` `index.html` — Rapikan hasil ekstraksi teks dan tunggu interaksi navigasi sebelum memuat slide berikutnya.
+- `M` `docs/CHANGELOG.md` — Catat perubahan dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan dan tautkan commit sebelumnya.
+
+## `6d5b29b` (2026-12-16): Merapikan lokasi berkas
 
 Memindahkan dokumentasi dan PDF (`README.id.md`, catatan perubahan, `Paper.pdf`, `Slide.pdf`) ke `docs/` serta `PCA & CLUSTER.R` ke `analysis/`, sambil memperbarui tautan di `index.html`, `tests/check_analysis.R`, dan README.
 

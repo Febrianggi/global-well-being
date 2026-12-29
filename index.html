@@ -6,7 +6,15 @@
 <title>Analisis Well-Being Global · Slides</title>
 <meta name="description" content="Slide presentasi: analisis well-being global 145 negara dengan PCA dan K-Means clustering, data World Happiness Report 2025.">
 <meta name="theme-color" content="#151815">
-<link rel="preload" as="image" href="slides/01.webp">
+<script>
+// Start with the slide in the address, so a link to #6 does not download slide 1 first. 24 slides.
+{
+  const n = parseInt(location.hash.slice(1), 10), first = document.createElement('link');
+  first.rel = 'preload';first.as = 'image';
+  first.href = 'slides/' + String(n >= 1 && n <= 24 ? n : 1).padStart(2, '0') + '.webp';
+  document.head.append(first);
+}
+</script>
 <style>
 :root{--bg:#151815;--panel:#1d211d;--line:#2d332d;--ink:#ecebe6;--mut:#a9ada4;--acc2:#e8573a;--cream:#e4e2dd;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -71,7 +79,8 @@ footer{text-align:center;color:var(--mut);font-size:13px;padding:8px 16px 28px}
 <main>
   <div class="deck">
   <div class="stage" id="stage" role="region" aria-roledescription="carousel" aria-label="Slides">
-    <img id="img" src="slides/01.webp" alt="" width="1920" height="1080" decoding="async">
+    <noscript><img src="slides/01.webp" alt="Slide 1" width="1920" height="1080"></noscript>
+    <img id="img" alt="" width="1920" height="1080" decoding="async">
     <button class="nav prev" id="prev" type="button" aria-label="Previous slide"><span aria-hidden="true">‹</span></button>
     <button class="nav next" id="next" type="button" aria-label="Next slide"><span aria-hidden="true">›</span></button>
     <div class="msg" id="msg" role="alert">This slide image could not load. Check your connection, or open the <a href="docs/Slide.pdf">PDF</a> instead.</div>

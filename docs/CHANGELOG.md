@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-18: Respect connection preferences when preloading slides](#2026-12-18-respect-connection-preferences-when-preloading-slides)
+- [2026-12-29: Load the slide in the link first](#2026-12-29-load-the-slide-in-the-link-first)
+- [`4892e52` (2026-12-18): Respect connection preferences when preloading slides](#4892e52-2026-12-18-respect-connection-preferences-when-preloading-slides)
 - [`9a71978` (2026-12-18): Improve slide transcripts and mobile navigation labels](#9a71978-2026-12-18-improve-slide-transcripts-and-mobile-navigation-labels)
 - [`6d5b29b` (2026-12-16): Manage files location](#6d5b29b-2026-12-16-manage-files-location)
 - [`dad60e0` (2026-12-14): Add MIT License](#dad60e0-2026-12-14-add-mit-license)
@@ -26,7 +27,23 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`d357c48` · 2026-11-06 — Upload English README_EN.md draft](#d357c48-2026-11-06-upload-english-readme_enmd-draft)
 - [`5cc6012` · 2026-11-06 — Initial upload of PCA and K-Means R script, paper, slides, and README](#5cc6012-2026-11-06-initial-upload-of-pca-and-k-means-r-script-paper-slides-and-readme)
 
-## 2026-12-18: Respect connection preferences when preloading slides
+## 2026-12-29: Load the slide in the link first
+
+A link to a specific slide, such as `#6`, downloaded slide 1 before the requested one.
+
+### What changed
+
+- **First image (`index.html`):** the page reads the slide number from the address before it requests an image. Links without a valid number still open slide 1, and so does a browser without JavaScript.
+
+### Changed files (3)
+
+- `M` `index.html` — preload the slide in the address
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+
+---
+
+## `4892e52` (2026-12-18): Respect connection preferences when preloading slides
 
 Apply the same data-saving and 2G checks to slide grid navigation and navigation button previews.
 

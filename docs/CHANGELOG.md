@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-29: Load the slide in the link first](#2026-12-29-load-the-slide-in-the-link-first)
+- [2027-01-01: Check the site before it is published](#2027-01-01-check-the-site-before-it-is-published)
+- [`05c4c5d` (2026-12-29): Load the slide in the link first](#05c4c5d-2026-12-29-load-the-slide-in-the-link-first)
 - [`4892e52` (2026-12-18): Respect connection preferences when preloading slides](#4892e52-2026-12-18-respect-connection-preferences-when-preloading-slides)
 - [`9a71978` (2026-12-18): Improve slide transcripts and mobile navigation labels](#9a71978-2026-12-18-improve-slide-transcripts-and-mobile-navigation-labels)
 - [`6d5b29b` (2026-12-16): Manage files location](#6d5b29b-2026-12-16-manage-files-location)
@@ -27,7 +28,27 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`d357c48` · 2026-11-06 — Upload English README_EN.md draft](#d357c48-2026-11-06-upload-english-readme_enmd-draft)
 - [`5cc6012` · 2026-11-06 — Initial upload of PCA and K-Means R script, paper, slides, and README](#5cc6012-2026-11-06-initial-upload-of-pca-and-k-means-r-script-paper-slides-and-readme)
 
-## 2026-12-29: Load the slide in the link first
+## 2027-01-01: Check the site before it is published
+
+GitHub now opens the site before publishing it. When something is broken, the publish step does not run and the live site stays as it was.
+
+### What changed
+
+- **Site check (`tests/check_site.py`):** opens the pages at desktop and phone width and clicks every tab. It stops on script errors, missing files, dead links inside the site, empty pages and sideways scrolling.
+- **Workflow (`.github/workflows/pages.yml`):** publishing waits for the checks. Pull requests are checked and not published.
+
+### Changed files (6)
+
+- `A` `.github/workflows/pages.yml` — run the checks, then publish
+- `M` `README.md` — list the site check
+- `M` `docs/CHANGELOG.id.md` — this entry, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+- `M` `docs/README.id.md` — list the site check
+- `A` `tests/check_site.py` — open pages and tabs in Chrome and report what is broken
+
+---
+
+## `05c4c5d` (2026-12-29): Load the slide in the link first
 
 A link to a specific slide, such as `#6`, downloaded slide 1 before the requested one.
 

@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-29: Muat slide pada tautan lebih dulu](#2026-12-29-muat-slide-pada-tautan-lebih-dulu)
+- [2027-01-01: Periksa situs sebelum diterbitkan](#2027-01-01-periksa-situs-sebelum-diterbitkan)
+- [`05c4c5d` (2026-12-29): Muat slide pada tautan lebih dulu](#05c4c5d-2026-12-29-muat-slide-pada-tautan-lebih-dulu)
 - [`4892e52` (2026-12-18): Sesuaikan pramuat slide dengan kondisi koneksi](#4892e52-2026-12-18-sesuaikan-pramuat-slide-dengan-kondisi-koneksi)
 - [`9a71978` (2026-12-18): Perbaiki transkrip dan label navigasi seluler](#9a71978-2026-12-18-perbaiki-transkrip-dan-label-navigasi-seluler)
 - [`6d5b29b` (2026-12-16): Merapikan lokasi berkas](#6d5b29b-2026-12-16-merapikan-lokasi-berkas)
@@ -27,7 +28,27 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`d357c48` · 2026-11-06 — Mengunggah draf README_EN.md berbahasa Inggris](#d357c48-2026-11-06-mengunggah-draf-readme_enmd-berbahasa-inggris)
 - [`5cc6012` · 2026-11-06 — Unggahan awal skrip R PCA dan K-Means, makalah, slide, dan README](#5cc6012-2026-11-06-unggahan-awal-skrip-r-pca-dan-k-means-makalah-slide-dan-readme)
 
-## 2026-12-29: Muat slide pada tautan lebih dulu
+## 2027-01-01: Periksa situs sebelum diterbitkan
+
+GitHub kini membuka situs sebelum menerbitkannya. Bila ada yang rusak, langkah penerbitan tidak berjalan dan situs yang tayang tetap seperti semula.
+
+### Ringkasan perubahan
+
+- **Pemeriksaan situs (`tests/check_site.py`):** membuka halaman pada lebar desktop dan ponsel lalu mengeklik setiap tab. Pemeriksaan berhenti bila ada galat skrip, berkas hilang, tautan mati di dalam situs, halaman kosong, atau halaman yang bergeser ke samping.
+- **Alur kerja (`.github/workflows/pages.yml`):** penerbitan menunggu pemeriksaan. Pull request diperiksa dan tidak diterbitkan.
+
+### Berkas berubah (6)
+
+- `A` `.github/workflows/pages.yml` — menjalankan pemeriksaan, lalu menerbitkan situs
+- `M` `README.md` — mencantumkan pemeriksaan situs
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/README.id.md` — mencantumkan pemeriksaan situs
+- `A` `tests/check_site.py` — membuka halaman dan tab di Chrome lalu melaporkan yang rusak
+
+---
+
+## `05c4c5d` (2026-12-29): Muat slide pada tautan lebih dulu
 
 Tautan ke slide tertentu, misalnya `#6`, mengunduh slide 1 sebelum slide yang diminta.
 

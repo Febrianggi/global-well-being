@@ -85,6 +85,7 @@ To test the full script without the original data, run `Rscript tests/check_anal
 | [`docs/Slide.pdf`](docs/Slide.pdf) | Full presentation deck (PDF, Indonesian) |
 | [`docs/Paper.pdf`](docs/Paper.pdf) | Written report (PDF, Indonesian) |
 | [`analysis/PCA & CLUSTER.R`](analysis/PCA%20&%20CLUSTER.R) | End-to-end R script |
+| [`tests/check_site.py`](tests/check_site.py) | Opens every page and tab in Chrome; runs before each deploy |
 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) | Commit-by-commit change history |
 | [`LICENSE`](LICENSE) | MIT License for the code |
 

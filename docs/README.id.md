@@ -85,6 +85,7 @@ Untuk menguji seluruh skrip tanpa data asli, jalankan `Rscript tests/check_analy
 | [`docs/Slide.pdf`](Slide.pdf) | Berkas presentasi lengkap (PDF, bahasa Indonesia) |
 | [`docs/Paper.pdf`](Paper.pdf) | Laporan tertulis (PDF, bahasa Indonesia) |
 | [`analysis/PCA & CLUSTER.R`](../analysis/PCA%20&%20CLUSTER.R) | Skrip R analisis lengkap |
+| [`tests/check_site.py`](../tests/check_site.py) | Membuka tiap halaman dan tab di Chrome; berjalan sebelum tiap deploy |
 | [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) | Riwayat perubahan per commit |
 | [`LICENSE`](../LICENSE) | Lisensi MIT untuk kode |
 
